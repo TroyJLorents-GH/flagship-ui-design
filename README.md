@@ -1,0 +1,82 @@
+<p align="center">
+  <img src=".github/header.svg" alt="flagship-ui-design" width="760">
+</p>
+
+<p align="center">
+  <b>flagship-ui-design</b><br>
+  A Claude skill for designing, building and reviewing web UI at award level, with a concept the product owns and signature motion.
+</p>
+
+---
+
+## What it does
+
+Most generated pages look the same: a headline on one side, a mockup on the other, cards that fade up on scroll. This skill is built to stop that. It splits every job into one of two kinds of surface and holds each to a different bar.
+
+| Surface | Examples | What the skill requires |
+|---|---|---|
+| **Expressive** | Landing, launch, marketing, portfolio, experiential | A concept only this product could own, a hero sequence of three to six coordinated actors, one scroll-driven set piece, named micro-interactions, and a playable product instrument where the page sells a tool |
+| **Quiet** | SaaS apps, dashboards, docs, checkout, settings | Craft in states, speed and recovery. Motion stays small and purposeful |
+
+Both kinds share the same floor: performance, WCAG 2.2, honest states, one ticker, transform-only animation, and a reduced-motion version of every moving part.
+
+## Install
+
+With the [`skills`](https://github.com/vercel-labs/skills) CLI:
+
+```bash
+npx skills add TroyJLorents-GH/flagship-ui-design -g -a claude-code -y
+```
+
+- `-g` installs at user level, so it works in every project on that machine.
+- `-a claude-code` picks the agent. Repeat `-a` for more, or leave it off and the CLI asks.
+- `-y` skips the CLI's confirmation prompts.
+
+This repository is private, so the machine must already be signed in to GitHub (Git credentials, the GitHub CLI, or SSH). No token is pasted anywhere.
+
+Or clone it straight into the skills folder:
+
+```bash
+gh repo clone TroyJLorents-GH/flagship-ui-design ~/.claude/skills/flagship-ui-design
+```
+
+Open a new Claude Code session afterwards so the skill is listed.
+
+## Use
+
+Ask for the work in plain words. The skill triggers on requests like these, even when the word "design" never appears:
+
+- "Build a launch page for a payments API."
+- "This page looks generic. Make it premium."
+- "Add a scroll-driven section that shows how routing works."
+- "Review this dashboard for accessibility, performance and reduced motion."
+- "Give this pricing section better type and one real interaction."
+
+Or call it by name: `/flagship-ui-design`.
+
+Requests for a hero on its own go to the separate `hero-design` skill. Full pages stay here.
+
+## What is inside
+
+| Path | Contents |
+|---|---|
+| `SKILL.md` | The skill: concept before layout, the signature-motion floor, hero constructions, direction and tokens, build order, stack ladder, intake, non-negotiables, anti-slop tells and fixes, verification |
+| `references/` | Deeper guides loaded only when needed: motion system, signature-motion catalog, scroll and 3D, page patterns, hero and direction, surfaces and materials, stack selection, performance and accessibility, quality bar, tool integrations |
+| `references/gsap-explorer/` | GSAP plugin notes, use-case routes and nine complete showcase effects |
+| `references/gsap-plugin-playbook/` | Per-plugin playbook: SplitText, Flip, DrawSVG, MorphSVG, MotionPath, Observer, ScrollSmoother, Draggable and more |
+| `assets/motion-lab-reference.html` | A single-file motion lab with more than twenty working sections. Open it in a browser to see each effect run |
+| `assets/design-brief.md`, `assets/tokens.css` | A brief template and a starting token set |
+| `scripts/audit-ui.mjs` | A static scan for motion and accessibility anti-patterns |
+
+## Static scan
+
+```bash
+node scripts/audit-ui.mjs <dir>
+```
+
+The scan matches text. It cannot see what triggers an animation, so treat its findings as lines to look at, not verdicts. For example, it reports every CSS transition on `width` or `height`, including a one-shot morph on a state change, which the skill allows.
+
+## Notes
+
+- The sources were researched in **November 2026**. Check library versions and APIs against current docs before adopting anything.
+- The references include material derived from the GSAP documentation and showcase. Keep this repository private.
