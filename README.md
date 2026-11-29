@@ -25,22 +25,22 @@ Both kinds share the same floor: performance, WCAG 2.2, honest states, one ticke
 With the [`skills`](https://github.com/vercel-labs/skills) CLI:
 
 ```bash
-npx skills add TroyJLorents-GH/flagship-ui-design -g -a claude-code -y
+npx skills add TroyJLorents-GH/flagship-ui-design -g
 ```
 
-- `-g` installs at user level, so it works in every project on that machine.
-- `-a claude-code` picks the agent. Repeat `-a` for more, or leave it off and the CLI asks.
-- `-y` skips the CLI's confirmation prompts.
+- `-g` installs at user level, so the skill works in every project on that machine.
+- The CLI then asks which agents to install for: Claude Code, Codex, OpenCode, Cursor and the others it supports. Tick each one you use.
+- Codex, OpenCode and other agents that read the shared `~/.agents/skills` folder get one copy there. Agents with their own folder, such as Claude Code (`~/.claude/skills`), get a link to it.
 
-This repository is private, so the machine must already be signed in to GitHub (Git credentials, the GitHub CLI, or SSH). No token is pasted anywhere.
-
-Or clone it straight into the skills folder:
+To name the agents up front and skip the prompt, repeat `-a`:
 
 ```bash
-gh repo clone TroyJLorents-GH/flagship-ui-design ~/.claude/skills/flagship-ui-design
+npx skills add TroyJLorents-GH/flagship-ui-design -g -a claude-code -a codex
 ```
 
-Open a new Claude Code session afterwards so the skill is listed.
+This repository is private, so the machine must already be signed in to GitHub with access to it (Git credentials, the GitHub CLI, or SSH). No token is pasted anywhere.
+
+Restart the agent, or open a new session, so the skill is listed.
 
 ## Use
 
@@ -52,9 +52,9 @@ Ask for the work in plain words. The skill triggers on requests like these, even
 - "Review this dashboard for accessibility, performance and reduced motion."
 - "Give this pricing section better type and one real interaction."
 
-Or call it by name: `/flagship-ui-design`.
+In Claude Code you can also call it by name: `/flagship-ui-design`.
 
-Requests for a hero on its own go to the separate `hero-design` skill. Full pages stay here.
+Requests for a hero on its own go to the separate `hero-design` skill when it is installed. Without it, the skill falls back to `references/hero-and-direction.md`. Full pages stay here.
 
 ## What is inside
 
