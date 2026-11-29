@@ -1,0 +1,7 @@
+# Local backups of the motion lab taken before section edits
+assets/*.before-*.html
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
