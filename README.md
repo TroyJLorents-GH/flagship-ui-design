@@ -56,6 +56,14 @@ In Claude Code you can also call it by name: `/flagship-ui-design`.
 
 Requests for a hero on its own go to the separate `hero-design` skill when it is installed. Without it, the skill falls back to `references/hero-and-direction.md`. Full pages stay here.
 
+## How it fits together
+
+<p align="center">
+  <img src=".github/architecture.png" alt="Architecture of the flagship-ui-design skill: a UI request triggers SKILL.md, which hands hero-only work to hero-design, loads the Motion, GSAP and Design & QA references on demand, calls research tools, and verifies with audit-ui.mjs" width="100%">
+</p>
+
+Only `SKILL.md` is read up front. The references load when a task needs them. The source is [`.github/architecture.html`](.github/architecture.html).
+
 ## What is inside
 
 | Path | Contents |
