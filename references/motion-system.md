@@ -76,6 +76,60 @@ Keyboard-triggered actions get faster and simpler motion than pointer-triggered 
 - Text reveal: split by **lines or words** with an overflow mask (`yPercent: 115–120 → 0`, optional `rotate: 1.5–2deg → 0`, 25–40 ms stagger, `expo.out`, ≤0.95 s). The mask box must leave room for ascenders and descenders: pad it 0.1–0.15 em block-wise and counter with a negative margin, or glyphs like g, y, and accented capitals are clipped. Characters only for one short display word. Once revealed, text is static.
 - Motion must never delay input: if a state change is instant, show it instantly and animate the consequence.
 
+### Reveal on view: one spec, five stacks
+
+The scroll-reveal row in §2 is the spec: 500–800 ms, translate 24–40 px, expo-out, start when 10–20% of the element is in view, play once, stagger groups 20–50 ms. Use the stack the project already has; do not add a library for reveals alone. A reveal is never the page's only motion.
+
+| Stack | Trigger and once | Group stagger | Reduced motion | Trap |
+|---|---|---|---|---|
+| CSS scroll-driven | `animation-timeline: view(); animation-range: entry 10% cover 30%;` inside `@supports (animation-timeline: view())` | `animation-range` offset per child | the global reduced-motion block | Scroll-linked, so it reverses on backscroll. Use it only where that reads as intended; otherwise use IntersectionObserver |
+| IntersectionObserver | `threshold: 0.15`; add the class, then `unobserve(entry.target)` | `--i` custom property × 40 ms in `transition-delay` | CSS block shortens the transition to an opacity fade | Forgetting `unobserve` re-fires on every pass |
+| GSAP ScrollTrigger | `start: "top 85%"`, `once: true` (or `toggleActions: "play none none none"`) | `ScrollTrigger.batch()` with `stagger: 0.04` | `gsap.matchMedia()` `reduceMotion` branch | One trigger per card instead of `batch()` |
+| Motion for React | `whileInView="show"` + `viewport={{ once: true, amount: 0.15 }}`; `useInView(ref, { once: true, amount: 0.15 })` when the reveal drives other state | parent variant `transition: { delayChildren: stagger(0.04) }` | `<MotionConfig reducedMotion="user">` drops transforms and keeps opacity, which is the §5 composition | Without `once`, the element animates back to `initial` on leave |
+| anime.js v4 | `autoplay: onScroll({ enter: 'bottom-=80 top', sync: 'play', repeat: false })` | `delay: stagger(40)` | `createScope({ mediaQueries: { reduceMotion: '(prefers-reduced-motion)' } })`; in the branch, short opacity-only tween | Default `sync` is `'play pause'`: a fast scroll past pauses the card half-revealed |
+
+Scroll-*linked* motion (progress follows scroll position) is a different tool: GSAP `scrub`, Motion `useScroll` + `useTransform`, anime `onScroll({ sync: true })` or a smoothed `sync: 0.25`. Use it for set pieces, never for plain reveals.
+
+Motion for React, the common case:
+
+```jsx
+import { motion, stagger, MotionConfig } from "motion/react"
+
+const list = { hidden: {}, show: { transition: { delayChildren: stagger(0.04) } } }
+const item = {
+  hidden: { opacity: 0, y: 32 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+}
+
+<MotionConfig reducedMotion="user">
+  <motion.ul variants={list} initial="hidden" whileInView="show"
+             viewport={{ once: true, amount: 0.15 }}>
+    {cards.map(c => <motion.li key={c.id} variants={item}>{c.title}</motion.li>)}
+  </motion.ul>
+</MotionConfig>
+```
+
+anime.js v4, plain JS:
+
+```js
+import { animate, onScroll, stagger, createScope } from 'animejs';
+
+createScope({ mediaQueries: { reduceMotion: '(prefers-reduced-motion)' } })
+  .add(self => {
+    const reduce = self.matches.reduceMotion;
+    animate('.card', {
+      opacity: [0, 1],
+      y: reduce ? 0 : [32, 0],
+      duration: reduce ? 150 : 600,
+      ease: 'out(4)',
+      delay: stagger(40),
+      autoplay: onScroll({ target: '.cards', enter: 'bottom-=80 top', sync: 'play', repeat: false }),
+    });
+  });
+```
+
+The scope reverts every animation and observer it created; call `scope.revert()` on unmount in a framework. Check `enter` offsets with `debug: true` before shipping.
+
 ## 5. Reduced motion as a composition
 
 `prefers-reduced-motion: reduce` is not "set duration to 0", and it is a fallback path: design the full experience first at full strength, then derive the reduced composition from it. The existence of the fallback is never a reason to make the default timid. Design the reduced composition explicitly:
@@ -153,7 +207,8 @@ Search the codebase for `requestAnimationFrame` and `setAnimationLoop` before sh
 | Animation "pops" when interrupted | Fixed-duration CSS transition restarts from the current value with a fresh curve | Spring, or GSAP `overwrite: "auto"` with the same ease and `quickTo()` |
 | Hover effect sticks on touch devices | `mouseenter`-driven state with no pointer check | `@media (hover: hover) and (pointer: fine)`; pointer events |
 | Text split blurs or shifts on resize | SplitText measured once | `autoSplit: true` with `onSplit` returning the animation, or re-split after `document.fonts.ready` and on resize |
-| Scroll reveal re-fires on every backscroll | IntersectionObserver without `once` / ScrollTrigger `toggleActions` replaying | Reveal once; `toggleActions: "play none none none"` |
+| Scroll reveal re-fires on every backscroll | IntersectionObserver without `unobserve` / ScrollTrigger `toggleActions` replaying / Motion `viewport` without `once` | Reveal once: `unobserve`, `once: true`, `viewport={{ once: true }}`; see §4 reveal table |
+| Card stuck half-revealed after a fast scroll | anime.js `onScroll` left on the default `sync: 'play pause'` | `sync: 'play', repeat: false` |
 
 ## 9. Motion tokens
 

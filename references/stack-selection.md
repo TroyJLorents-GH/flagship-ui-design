@@ -100,7 +100,7 @@ Framework-native first: Svelte 5 (`transition:`, `animate:flip`, `Spring`/`Tween
 | Native `scroll-behavior: smooth` + `scrollIntoView` | Apps, docs, dashboards | Standard |
 | GSAP ScrollTrigger | Pin, scrub, snap, `batch()`, `normalizeScroll()`, markers | Standard |
 | CSS scroll-driven animations | Reveals, progress bars, parallax layers, image sequences off main thread | Standard |
-| IntersectionObserver (+ Motion `whileInView`) | One-shot class toggles | Standard |
+| IntersectionObserver (+ Motion `whileInView` / anime.js `onScroll`) | One-shot reveals; per-stack recipes in `motion-system.md` §4 | Standard |
 | Scrollama | Data-journalism stepping | Niche |
 | Embla (what shadcn ships), Swiper 11 | Carousels; CSS scroll-snap + `::scroll-button()`/`::scroll-marker` rising | Standard |
 | TanStack Virtual, Virtuoso | Long lists | Standard |
