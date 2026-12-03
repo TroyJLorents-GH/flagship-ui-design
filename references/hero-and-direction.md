@@ -70,7 +70,7 @@ Write this before editing UI. It is short, specific, and checked against the ren
 | Palette roles | Background steps, text levels, one accent and where it is allowed |
 | Spacing rhythm | Section padding, the grid, where density changes |
 | Headline alignment | Centered (the default), or left-aligned / edge-anchored with the user's request quoted |
-| Image / scene treatment | What the visual represents and its source: a real photo, an actual product capture, a working interface, or an authored figure drawn from the product's own data (a chart, a diagram, an instrument). A generated or drawn image never stands in for the product, its screens, its premises, or its customers. If the real asset is missing, mark the gap in the draft or use a text-led composition. Then crop and focal point |
+| Image / scene treatment | What the visual represents and its source: a real photo, an actual product capture, a working interface, an authored figure drawn from the product's own data (a chart, a diagram, an instrument), or generated scene imagery (a room, a place, a mood) proposed with its cost and approved. A generated or drawn image never claims to be the product's real screens, its premises, its customers, or its results. Then crop and focal point |
 | Desktop and mobile | The desktop composition and the mobile recomposition (crop, reading order, what stays in the first `100dvh`) |
 | Motion purpose | What motion clarifies; not a list of effects |
 | Avoid | The specific defaults this page must not fall into |

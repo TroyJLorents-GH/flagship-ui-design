@@ -74,7 +74,7 @@ Higgsfield (images, video, 3D, audio) spends credits. The user's standing rule:
 
 Procedure:
 
-1. Decide whether generated media is needed at all. Default to real product assets, the user's own files, or a documented placeholder that is clearly marked. Generate only when the design genuinely needs media that does not exist and that media is decorative or atmospheric (a texture, a backdrop, a short ambient loop). Generated media never stands in for the product itself, its screens, its premises, or its customers: when a product has no photography or capture, mark the gap in the draft or build a text-led hero instead of generating a fictional product shot.
+1. Decide what media the page needs. Use real product assets and the user's own files first. When none exist and the concept is a scene, a place, or a mood (a room at dusk, a landscape, a material, an ambient loop), propose generation at intake rather than quietly drawing a sparse stand-in. Generated media never claims to be the product's real screens, its premises, its customers, or its results: those stay real, marked as placeholders, or drawn as plainly authored figures.
 2. Before any generation call, state in one short message: the purpose (which section/element), what will be generated (count, format, dimensions, model), and the estimated cost (query `balance` and the model's pricing via `models_get`/`show_plans_and_credits` when available; otherwise give a stated estimate and say it is an estimate).
 3. Wait for approval. Do not batch-generate variations beyond what was approved.
 4. After generation, report actual spend and where the assets were saved; optimize them (AVIF/WebP, dimensions, poster frames) before use.

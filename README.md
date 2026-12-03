@@ -42,6 +42,22 @@ This repository is private, so the machine must already be signed in to GitHub w
 
 Restart the agent, or open a new session, so the skill is listed.
 
+## Update
+
+Pull the latest version on any machine where it was installed with `npx skills add`:
+
+```bash
+npx skills check                          # list skills with updates waiting
+npx skills update flagship-ui-design -g   # update this skill only
+npx skills update -g                      # update every global skill
+```
+
+Then restart the agent or open a new session; a running session keeps the version it loaded.
+
+`update` only tracks installs made with `npx skills add`. A copy placed in `~/.claude/skills` by hand is not tracked: run the install command above once on that machine, and later updates work from then on.
+
+Check that a machine has the newest version by comparing `SKILL.md` with the one on GitHub, not by the folder's date. Windows shows a folder's date from when files were last added or removed inside it, so an updated skill can still show an old folder date.
+
 ## Use
 
 Ask for the work in plain words. The skill triggers on requests like these, even when the word "design" never appears:
