@@ -1,6 +1,6 @@
 # Hero, direction contract, and typography
 
-**The `hero-design` skill (`~/.claude/skills/hero-design/`) owns hero sections.** When it is installed, invoke it for a hero-only request and for the hero portion of a full-page build (`SKILL.md` §3 lists what to hand it), and do not run the method below beside it. Sections 1–4 and 7–8 of this file are the fallback hero method for when `hero-design` is not installed. Sections 2a, 3, 5 and 6 (what reads as slop, the direction contract fields, typography selection, coherence) apply to every flagship build either way, and they carry two standing rules `hero-design` does not: the hero headline is centered unless the user asks otherwise, and generated or drawn imagery never stands in for the product. For live tool routing (21st saved lists, Mobbin, Refero, Impeccable, image generation, Superdesign) read `hero-design`'s `references/integrations.md`.
+**The `hero-design` skill (`~/.claude/skills/hero-design/`) owns hero sections.** When it is installed, invoke it for a hero-only request and for the hero portion of a full-page build (`SKILL.md` §3 lists what to hand it), and do not run the method below beside it. Sections 1–4 and 7–8 of this file are the fallback hero method for when `hero-design` is not installed. Sections 2a, 3, 5 and 6 (what reads as slop, the direction contract fields, typography selection, coherence) apply to every flagship build either way, and they carry three standing rules `hero-design` does not: photographs are chosen before the layout (`photography.md`), the hero headline is centered unless the user asks otherwise, and a drawn or rendered scene never stands in for a real place. On a full-page build the hero evidence goes in `design/PLAN.md` (`assets/page-plan.md`), whichever method runs. For live tool routing (21st saved lists, Mobbin, Refero, Impeccable, image generation, Superdesign) read `hero-design`'s `references/integrations.md`.
 
 ## 1. Establish the real brief
 
@@ -13,7 +13,7 @@ Ask only for information that changes the work. A hero-only request does not aut
 Use the resources in one pass, against one brief:
 
 - **21st (required for any hero; use the CLI, the MCP drops often)**. Run these in order, every hero build:
-  1. `21st lists`: find the relevant lists. Troy's hero list is **Hero**, `e08fdee3-d64a-4cf7-a607-76518586a478` (64 items; re-run `21st lists` if the ID fails).
+  1. `21st lists`: find the relevant lists. Troy's hero list is **Hero**, `e08fdee3-d64a-4cf7-a607-76518586a478` (44 items in December 2026; re-run `21st lists` if the ID fails).
   2. `21st list e08fdee3-d64a-4cf7-a607-76518586a478`: read the whole list, pick the three to five items closest to the brief by name, then `21st get <id>` each and read the code and demo. Related lists when the concept needs them: Scroll Effect, background, BG-Patterns, Text, Images.
   3. `21st bookmarks --type component`: loose hearts that never made it into a list.
   4. `21st search "hero section" --type component --limit 10`, then a narrower search for this brief's actual construction (for example `"full-bleed photo hero"`, `"editorial serif hero"`, `"scroll video hero"`).
@@ -21,7 +21,8 @@ Use the resources in one pass, against one brief:
 - **Mobbin** website sections for comparable compositions; screens for UI details; flows only when a journey matters.
 - **Refero** for visual language: one dominant direction, secondary sources with narrow jobs.
 - **Impeccable** for the build or critique playbook and its craft floor.
-- **Image generation / Superdesign** only when imagery or a comp materially improves the result (Higgsfield disclosure rule applies).
+- **Unsplash** for the photographs (`photography.md` §2–4), before any layout.
+- **Image generation / Superdesign** only for a picture no photograph can supply (Higgsfield disclosure rule applies).
 
 Inspect previews and real source or demos; metadata alone is not visual inspection. Stop once composition, type, media, and interactions have usable evidence. Report a short source list: link or ID, and the exact trait each one contributes. If a service is unavailable, name it once and continue; never imply it was used.
 
@@ -50,7 +51,7 @@ Inspect previews and real source or demos; metadata alone is not visual inspecti
 The rules these share:
 
 1. **The headline is centered by default.** Left-aligned or edge-anchored headlines are only used when Troy asks for one by name; an unrequested left-aligned headline counts as slop. Centering is not the problem with the slop hero; the badge, gradient, glow, and generic copy are.
-2. **The image is the product or the service, real and specific.** Never an abstract glow standing in for it.
+2. **The image is the product or the service, a real photograph, specific to the place.** Never an abstract glow, a drawn scene, or a rendered landscape standing in for it. Choose it before composing (`photography.md`).
 3. **Display type is big, light to medium weight, and tightly set.** Size 80–120px on desktop, weight 350–500, tracking −3% to −8%, line height 0.9–0.96. Hierarchy comes from size and one style change (an italic serif word, a lighter line), not from bold or gradients.
 4. **The copy states facts only this business could say**: a year, places served, a quantity, a material.
 5. **One primary action plus one quiet text link.** No badge-pill eyebrow; at most a small caps label with a dot.
@@ -59,18 +60,22 @@ Do not copy the reference heroes' headline placement; take their image, type, co
 
 ## 3. The direction contract
 
-Write this before editing UI. It is short, specific, and checked against the render at the end.
+For an expressive full page, make three **static compositions** using the same facts and action before writing motion. Save paired desktop and phone renders in `design/directions/`. Vary scale, space, framing and type hierarchy. Palette swaps alone do not count. Compare centered and offset image crops when the subject suggests it. Keep the user's approved direction as the selection when one exists.
+
+Name the user's reference and the specific quality to match. If none was supplied, choose a relevant example and state why. Match the clarity of the first view, the strength of the evidence, the route to the action and the rhythm through the next two sections. Preserve the identity of the current business. A quiet inn and a software product need different evidence.
+
+Define a recognizable wordmark or existing logo treatment, a type detail, a color relationship and a consistent light or material quality. Express that identity again inside the page. Compare the chosen stills, then the completed page, against the same references at matching widths. Record any remaining gap. A direction contract describes visible choices.
 
 | Field | Content |
 |---|---|
 | Story and action | What the product does, for whom, and the one primary action |
-| Composition | The hero construction (SKILL.md §3) and the specific reason it fits this product |
+| Composition | The hero construction (SKILL.md §3) and the specific reason this picture asks for it |
 | References | Links or IDs, and the traits taken from each |
 | Typography roles | Display, text, and data/label faces; weights and axes used; scale; why these faces fit (§5 below) |
 | Palette roles | Background steps, text levels, one accent and where it is allowed |
 | Spacing rhythm | Section padding, the grid, where density changes |
 | Headline alignment | Centered (the default), or left-aligned / edge-anchored with the user's request quoted |
-| Image / scene treatment | What the visual represents and its source: a real photo, an actual product capture, a working interface, an authored figure drawn from the product's own data (a chart, a diagram, an instrument), or generated scene imagery (a room, a place, a mood) proposed with its cost and approved. A generated or drawn image never claims to be the product's real screens, its premises, its customers, or its results. Then crop and focal point |
+| Image / scene treatment | What the visual represents and its source: the client's photograph, a licensed photograph (id and photographer), an actual product capture, a working interface, a product render composited into a real photograph, or an authored figure drawn from the product's own data. Never a drawn or rendered scene in place of a real one. Then the desktop and phone crops with their focal points, and where the headline sits |
 | Desktop and mobile | The desktop composition and the mobile recomposition (crop, reading order, what stays in the first `100dvh`) |
 | Motion purpose | What motion clarifies; not a list of effects |
 | Avoid | The specific defaults this page must not fall into |
@@ -99,7 +104,7 @@ These are not bad fonts; they are the ones a reader has already seen on a hundre
 
 **Selection procedure.**
 
-1. Take the concept's feeling word (SKILL.md §1) and the domain. Write what the type has to say: measured and instrumental, warm and editorial, blunt and industrial, and so on.
+1. Take the feeling the photographs give and the domain. Write what the type has to say: measured and instrumental, warm and editorial, blunt and industrial, and so on.
 2. Shortlist three to five candidates from Google Fonts, Fontshare, or the project's licensed set (Adobe Fonts tools can recommend and preview when connected). Prefer variable fonts.
 3. Check each: weights or axes available (a display face with one weight can only make hierarchy through size and italic), tabular and lining figures if numbers appear, glyph coverage for the copy's languages, and license for web use.
 4. Preview the real headline, a real paragraph, and a real number at their real sizes. Reject faces that only look good in a specimen.

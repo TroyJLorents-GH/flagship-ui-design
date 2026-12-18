@@ -1,30 +1,33 @@
 # Design brief and motion spec templates
 
+An expressive page build keeps its plan in `design/PLAN.md`, copied from `page-plan.md` in this folder; the brief below is for everything else and for agreeing the direction first.
+
 Fill the brackets. Supply references and authentic content where they exist. Keep the brief short enough to read before every pass.
 
 ## Brief
 
 ```text
 Surface: [landing page | experiential site | SaaS app | dashboard | docs | commerce | component]
-Surface class: [expressive (motion floor applies) | quiet (motion cap applies)]
-Concept (expressive only): [verb → object: what the product does to what; the moment of change; the figure that shows it; the feeling in one word. Reskin test: would this page still work with another product's copy? If yes, no concept yet]
-Hero construction (expressive only): [figure-dominant | typographic monument | stage and caption | scroll-opening | editorial masthead | interactive instrument | crossed split; never headline-beside-card]
+Surface class: [expressive (scroll plan applies) | quiet (motion cap applies)]
+Concept (expressive only): [one sentence: what this page shows that a competitor's could not; with photographs, the subject, the moment, and the light. Reskin test: would this page still work with another business's copy? If yes, no concept yet]
+Hero construction (expressive only): [full photograph | headline over, photograph beneath | the product working | typographic monument | object on a ground; two columns with a card only when the user asks]
 Hero headline alignment: [centered (the default) | left-aligned or edge-anchored, only because the user asked for it: quote the request]
-Hero visual and its source: [what it shows, and where it comes from: real photo | actual product capture | working interface | authored figure drawn from the product's data. Never a generated or drawn image standing in for the product. If the real asset is missing, say so here]
+Hero visual and its source: [what it shows, and where it comes from: the client's photograph | licensed photograph (id, photographer) | actual product capture | working interface | product render composited into a photograph. Never a drawn or rendered scene standing in for a real place. If the real asset is missing, say so here]
+Shot list: [one sentence a photographer could work from, then one line per section: what its picture has to show, or none]
 Audience: [who, expertise, device floor, context]
 Primary task: [what the visitor must be able to do within seconds]
 Success: [observable outcomes: comprehension, completion, time, recovery]
 Stack and constraints: [framework, package manager, installed animation libs, hosting, browsers]
 Preserve: [working capabilities, factual claims, existing tokens or brand]
-Direction (two sentences): [e.g. Dark, near-black with a single warm accent; editorial type on a 12-column grid with a centered hero headline; glass only on the nav; motion quiet except one pinned product chapter.]
+Direction (two sentences): [e.g. Dark, near-black with a single warm accent; editorial type on a 12-column grid with a centered hero headline; glass only on the nav; motion quiet except the scenes in the scroll plan.]
 References: [2–3 Refero/Mobbin/URL references and what to take from each]
 Avoid: [specific mismatches: e.g. gradient text, icon-card triplets, scroll-jacking, custom cursor]
 Content: [real copy and media available? what is placeholder and marked as such?]
-Named motion (expressive): [hero sequence: 3–6 actors by catalog name from signature-motion.md, order and offsets; set piece: which figure, how many chapters, pin length; micro-interactions: 3+ by name (CTA, nav, proof section)]
+Named motion (expressive): [hero entrance: one short timeline; scroll plan: section, device, from → to, readable stop (`page-plan.md`); micro-interactions by name (primary action, navigation, form feedback)]
 Motion cap (quiet): [one hero treatment, one nav idea, 2–3 micro-interactions, no pin]
 Performance budget: [LCP ≤2.5 s, INP ≤200 ms, CLS ≤0.1; JS ≤300 KB mobile; hero media limits]
 Accessibility: [WCAG 2.2 AA; reduced motion composition; keyboard paths for every effect]
-Verification: [browser frames during the hero (0/300/700/1200 ms) and at 0/25/50/75/100% scroll plus set-piece 0/50/100%, at 1440×900 and 390×844; template check on the first viewport; hero headline centered at both viewports unless a request for another alignment is recorded above; CTA visible and clickable in the first hero frame; a slow scrub across every set-piece boundary; under reduced motion: content readable, controls working, every chapter reachable; scrollWidth === innerWidth at 390; clipped/colliding text; dead space in cards; then audit script and the perf/a11y protocol]
+Verification: [the static page looked at first, both sizes; `photo-sheet.mjs` with no open warnings; scroll walks at 1440×900, 390×844 and reduced motion; hero headline centered at both viewports unless a request for another alignment is recorded above; CTA visible and clickable from first paint; a slow scrub across every chapter boundary; under reduced motion: content readable, controls working, every chapter reachable; scrollWidth === innerWidth at 390 and 320; clipped/colliding text; dead space in cards; then audit script and the perf/a11y protocol]
 ```
 
 ## Motion spec (per animation)
@@ -57,8 +60,8 @@ Cost: [layers promoted, blur area, DPR cap, when paused]
 
 ```text
 Direction check: [does the page have one direction? where does it leak?]
-Concept and motion check (expressive): [does the first viewport read as a template? is the figure the product's own? does the page read as static in captured frames? is there a set piece?]
-Hero headline and visual: [centered, or left-aligned by the user's request (quote it); is the hero visual real, or an authored figure that does not pose as the product?]
+Pictures and motion check (expressive): [does the first viewport read as a template? is the picture this business's own place, product, or surface? do the photographs belong together? does the first scroll show more of the hero picture? which device does each scene use?]
+Hero headline and visual: [centered, or left-aligned by the user's request (quote it); is the hero visual a photograph, a capture, or a working surface, and is it credited and sharp?]
 Top findings by user impact:
 1. [task completion / recovery] — [finding] — [fix]
 2. [accessibility / performance] — [finding] — [fix]

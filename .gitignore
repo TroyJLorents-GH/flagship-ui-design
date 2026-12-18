@@ -5,3 +5,4 @@ assets/*.before-*.html
 .DS_Store
 Thumbs.db
 desktop.ini
+.agent-handoff/

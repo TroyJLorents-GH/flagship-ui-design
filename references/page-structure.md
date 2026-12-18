@@ -1,6 +1,6 @@
 # Page structure and the build log
 
-Adapted from the structure axis in [scroll-craft](https://github.com/nateherkai/scroll-craft) (MIT), rewritten for this skill's vocabulary and floor.
+Adapted from the structure axis in [scroll-craft](https://github.com/nateherkai/scroll-craft) (MIT), rewritten for this skill's vocabulary.
 
 The concept (SKILL.md §1) changes what a page shows. Its structure decides what the page *is*: what a section is, what the navigation is for, how the visitor knows where they are, and how it ends. Two pages with different concepts and palettes still feel like one template when they share a structure. A build that changes only the concept and the palette is a re-skin.
 
@@ -12,10 +12,12 @@ Every structure below works inside this skill, not around it. These hold in all 
 
 - The Non-negotiables, the reduced-motion composition, and the verification list.
 - The hero headline is centered unless the user asked otherwise (SKILL.md §3).
-- The signature-motion floor (SKILL.md §2): a hero sequence, one scroll-driven set piece, three named micro-interactions, and a playable instrument in the first viewport when the page sells a product. A structure decides **where** the set piece lives and what form it takes; it never removes it.
+- Photographs first (SKILL.md §1, `photography.md`): a structure changes how pictures are framed and sequenced, never swaps a real picture for a drawn one.
+- The scroll plan's shape (SKILL.md §2): the hero's first scroll shows more of its picture, one held chapter at the peak, one more scene in the second half, and pricing, FAQ, and forms as ordinary sections. The **set piece** named under each structure is the held chapter. A structure decides where the scenes live and which devices they use.
+- A way to prices, details, and contact exists in every structure, even one with no bar: a margin index, a divider label, or a wordmark menu carries it.
 - No fabricated proof. A structure that needs real numbers, footage, or a working product is unavailable without them.
 
-When a structure's habit conflicts with the floor, the floor wins and the structure adapts. The general move, from scroll-craft: **when a structure bans the device your set piece wants, move the set piece out of the section stack instead of breaking the structure.** A cutlist that bans pinning can still run its set piece in a persistent chrome layer driven by page scroll.
+When a structure's habit conflicts with these, these win and the structure adapts. The general move, from scroll-craft: **when a structure bans the device your set piece wants, move the set piece out of the section stack instead of breaking the structure.** A cutlist that bans pinning can still run its set piece in a persistent chrome layer driven by page scroll.
 
 ## 2. The structures
 
@@ -27,7 +29,7 @@ Each names what it **forbids**. The bans are the point: they stop a build drifti
 **Feels like:** a film you push through, each section handing off before the last has left.
 **Forbids:** visible sequence (chapter numbers, an index, a progress readout), hard cuts between grounds, chrome that implies a tool, more than one entry point.
 **Nav, hero, close:** minimal fixed bar with wordmark and one CTA; full-bleed hero; a pinned close.
-**Set piece:** the pinned scrubbed chapter, the default form in SKILL.md §2.
+**Set piece:** the pinned scrubbed chapter.
 **Burden of proof:** this is the shape every build drifts into. Choosing it means saying in the report why the other seven did not fit.
 
 ### 2.2 Chaptered editorial
@@ -35,8 +37,8 @@ Each names what it **forbids**. The bans are the point: they stop a build drifti
 **Fits:** long-form substance; a method, a founder story, research-backed products.
 **Feels like:** turning pages. Intertitles between chapters, dense asymmetric spreads, hard cuts.
 **Forbids:** a continuous background gradient across chapters, a full-bleed video hero, pinned crossfading type, media bleeding under body text (media sits in its own column with a caption).
-**Nav, hero, close:** no fixed bar; a margin folio (chapter number and title) that updates as chapters pass. The hero is a title page: centered display type on the paper ground. The close is a colophon with the CTA as running text, not a button island.
-**Set piece:** one chapter whose figure is scrubbed inside its media column.
+**Nav, hero, close:** no fixed bar; a margin folio (chapter number and title) that updates as chapters pass. The hero is a frontispiece: a full-width photograph of the subject in its place with the centered title set in its quiet area, and the plate opens or pushes in as the first page turns. The close is a colophon with the CTA as running text, not a button island.
+**Set piece:** one chapter opens into a full-width plate that transforms while its caption holds still. The other chapters' plates use other devices (a page that turns, an exposure that shifts, a pan along a spread).
 
 ### 2.3 Live surface
 
@@ -60,7 +62,7 @@ Each names what it **forbids**. The bans are the point: they stop a build drifti
 **Feels like:** words arriving at wildly different scales; rhythm from scale, not motion.
 **Forbids:** photographic ground, scrubbed video, cards, decorative motion.
 **Nav, hero, close:** the wordmark is set at composition scale, maybe no persistent nav. The hero is one word or line at extreme scale (a real `<h1>`). The close inverts the page: the smallest type on the site, the CTA a plain underlined link.
-**Set piece:** type driven by scroll (scale, variable axes, a wipe across letterforms). Tracking and kerning rules tighten at this size: one bad kern is the whole page.
+**Set piece:** type driven by scroll (scale, variable axes, a wipe across letterforms), filling the viewport. The scenes differ by device: `type`, then `zoom through` a counter, `exposure` across a word, `pan` along a line. Tracking and kerning rules tighten at this size: one bad kern is the whole page.
 
 ### 2.6 Gallery / catalog
 
@@ -103,7 +105,7 @@ A user-wide log of shipped expressive builds, so each new build is checked again
 |---|---|---|---|---|---|---|---|
 ```
 
-**The check, before writing markup:** compare the plan with **every** row on six dimensions: structure, nav treatment, hero construction, section-sequence shape (order of section types, count, total viewport-heights), close pattern, and signature move. The plan must differ from **each row individually** on at least 4 of the 6. Signature move differs by definition, so the real test is three of the other five.
+**The check, before writing markup:** compare the plan with **every** row on six dimensions: structure, nav treatment, hero construction, section-sequence shape (order of section types, count, total viewport-heights), close pattern, and signature move. The plan should differ from each recent row on most of the six; signature move differs by definition. When the brief leaves no room (a second site for the same client, a component library), say so in the report instead of forcing novelty.
 
 **If the plan fails, change the plan, not the log.** Rewriting a row so a new build fits makes the file worthless; it records what exists.
 
@@ -111,4 +113,4 @@ A user-wide log of shipped expressive builds, so each new build is checked again
 
 ## 5. The signature move test
 
-SKILL.md §2 requires named micro-interactions. One of them, or the set piece itself, should be a **signature move**: an interaction that exists on this site alone. The test: describe it to someone who has seen the previous builds in the log. If they cannot tell it apart from an effect already used (a recolored spotlight, a retuned tilt, a different ease, more cards in the rail), it is not one. Good shapes: a scroll playhead over a persistent trace that stamps markers as sections pass; a line drawing whose strokes build with scroll, then its dimension lines, then callouts; a running ledger that totals real figures as claims pass; one control that regrades every image, ground, and accent on the page at once.
+SKILL.md §2 names the micro-interactions. One of them, or the held chapter itself, should be a **signature move**: an interaction that exists on this site alone. The test: describe it to someone who has seen the previous builds in the log. If they cannot tell it apart from an effect already used (a recolored spotlight, a retuned tilt, a different ease, more cards in the rail), it is not one. Good shapes: a scroll playhead over a persistent trace that stamps markers as sections pass; a line drawing whose strokes build with scroll, then its dimension lines, then callouts; a running ledger that totals real figures as claims pass; one control that regrades every image, ground, and accent on the page at once.

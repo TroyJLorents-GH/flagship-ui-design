@@ -11,6 +11,7 @@ How and when to use the research, component, generation, and smooth-scroll tools
 5. Smooth scroll: Lenis
 6. Documentation: Context7 and official sources
 7. Argon site
+8. Photographs: Unsplash connector
 
 ## 1. Research: Refero Styles and Mobbin
 
@@ -74,7 +75,7 @@ Higgsfield (images, video, 3D, audio) spends credits. The user's standing rule:
 
 Procedure:
 
-1. Decide what media the page needs. Use real product assets and the user's own files first. When none exist and the concept is a scene, a place, or a mood (a room at dusk, a landscape, a material, an ambient loop), propose generation at intake rather than quietly drawing a sparse stand-in. Generated media never claims to be the product's real screens, its premises, its customers, or its results: those stay real, marked as placeholders, or drawn as plainly authored figures.
+1. Decide what media the page needs. The client's own files first, then licensed photographs through the Unsplash connector (`photography.md` §2), then a product render composited into a photograph (`photography.md` §7). Propose generation only for a picture none of those can supply (an ambient loop, a material close-up, a mood frame). Generated media never claims to be the product's real screens, its premises, its customers, or its results: those stay real, marked as placeholders, or drawn as plainly authored figures.
 2. Before any generation call, state in one short message: the purpose (which section/element), what will be generated (count, format, dimensions, model), and the estimated cost (query `balance` and the model's pricing via `models_get`/`show_plans_and_credits` when available; otherwise give a stated estimate and say it is an estimate).
 3. Wait for approval. Do not batch-generate variations beyond what was approved.
 4. After generation, report actual spend and where the assets were saved; optimize them (AVIF/WebP, dimensions, poster frames) before use.
@@ -91,3 +92,12 @@ Library APIs move faster than any skill. Before writing code against GSAP, Motio
 ## 7. Argon site
 
 The user's Google Site generated from the Master UI/UX reference requires Google sign-in and could not be read while this skill was authored. If a session has browser access with the user signed in, it can be used as a shared reference and extended with results from this skill; otherwise treat the three Markdown references bundled here as the source of truth.
+
+## 8. Photographs: Unsplash connector
+
+The Unsplash connector (tools named `search_photos`, `search_related`, `download_asset`, `get_current_user`; find them by searching for "unsplash") returns the Unsplash API's photo objects. Using it is ordinary build work: no approval is needed to search, choose, hotlink, or credit a free photograph. The procedure, the register, and the serving rules are in `photography.md`.
+
+- `search_photos`: `per_page` 6 or fewer, `plus: "none"`, an `orientation`. Results are large JSON; keep queries concrete.
+- `download_asset` once for each photograph that ends up on the page, never for previews; set `tracked: true` in the register.
+- Hotlink from `urls.raw` with the `ixid` kept; credit photographer and Unsplash with `utm_source` and `utm_medium=referral`.
+- A composite or an edited picture is a new picture and is served with the site.

@@ -36,7 +36,7 @@ Useful states (not a closed list): curiosity, recognition, unease, doubt, tensio
 
 People remember one peak and the ending; the middle compresses into a vague impression. So every build engineers **one** peak, written as the sentence a visitor would say to a friend ("the screen went black and then the whole ocean lit up under me"), not "the hero is impressive".
 
-The peak usually is the set piece (SKILL.md §2) or contains the signature move. It gets, at the expense of other sections:
+The peak usually is the longest scene in the scroll plan (SKILL.md §2) or contains the signature move. It gets, at the expense of other sections:
 
 | It gets | Because |
 |---|---|

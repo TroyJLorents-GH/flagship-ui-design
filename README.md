@@ -4,21 +4,21 @@
 
 <p align="center">
   <b>flagship-ui-design</b><br>
-  A Claude skill for designing, building and reviewing web UI at award level, with a concept the product owns and signature motion.
+  A Claude skill for designing, building and reviewing web UI at award level: real photographs, a concept the business owns, and purposeful scroll motion.
 </p>
 
 ---
 
 ## What it does
 
-Most generated pages look the same: a headline on one side, a mockup on the other, cards that fade up on scroll. This skill is built to stop that. It splits every job into one of two kinds of surface and holds each to a different bar.
+Most generated pages look the same: a headline on one side, a mockup on the other, a drawn or rendered scene where a photograph should be, cards that fade up on scroll. This skill is built to stop that. It splits every job into one of two kinds of surface and holds each to a different bar.
 
 | Surface | Examples | What the skill requires |
 |---|---|---|
-| **Expressive** | Landing, launch, marketing, portfolio, experiential | A concept only this product could own, a hero sequence of three to six coordinated actors, one scroll-driven set piece, named micro-interactions, and a playable product instrument where the page sells a tool |
+| **Expressive** | Landing, launch, marketing, portfolio, experiential | Real photographs chosen before the layout, a hero whose first scroll shows more of its picture, one held chapter, standard sections built from 21st.dev components, an Impeccable review, and a working piece of the product where the page sells a tool |
 | **Quiet** | SaaS apps, dashboards, docs, checkout, settings | Craft in states, speed and recovery. Motion stays small and purposeful |
 
-Both kinds share the same floor: performance, WCAG 2.2, honest states, one ticker, transform-only animation, and a reduced-motion version of every moving part.
+Both kinds share the same ground rules: performance, WCAG 2.2, honest states, one ticker, transform-only animation, and a reduced-motion version of every moving part.
 
 ## Install
 
@@ -75,7 +75,7 @@ Requests for a hero on its own go to the separate `hero-design` skill when it is
 ## How it fits together
 
 <p align="center">
-  <img src=".github/architecture.png" alt="Architecture of the flagship-ui-design skill: a UI request triggers SKILL.md, which hands hero-only work to hero-design, loads the Motion, GSAP and Design & QA references on demand, calls research tools, and verifies with audit-ui.mjs" width="100%">
+  <img src=".github/architecture.png" alt="Architecture of the flagship-ui-design skill: a UI request triggers SKILL.md, which hands heroes to hero-design, loads the Motion, GSAP, Structure & feel and Design & QA references on demand, calls research tools, and verifies with check-plan.mjs, audit-ui.mjs and scroll-walk.mjs" width="100%">
 </p>
 
 Only `SKILL.md` is read up front. The references load when a task needs them. The source is [`.github/architecture.html`](.github/architecture.html).
@@ -84,13 +84,23 @@ Only `SKILL.md` is read up front. The references load when a task needs them. Th
 
 | Path | Contents |
 |---|---|
-| `SKILL.md` | The skill: concept before layout, the signature-motion floor, hero constructions, direction and tokens, build order, stack ladder, intake, non-negotiables, anti-slop tells and fixes, verification |
+| `SKILL.md` | The skill: evidence and medium before layout, the scroll plan, hero constructions, direction and tokens, build order, stack ladder, intake, non-negotiables, the tells and their fixes, verification |
+| `references/photography.md` | Finding, choosing, cropping, moving and crediting photographs: the shot list, Unsplash searches, the set, room for the headline, scroll treatments, a product composited into a real photograph, what a photograph may claim |
+| `references/concept-figures.md` | Figures for products nobody can photograph, and the rules for an illustrated style when the brief asks for one |
 | `references/` | Deeper guides loaded only when needed: motion system, signature-motion catalog, scroll and 3D, page patterns, hero and direction, surfaces and materials, stack selection, performance and accessibility, quality bar, tool integrations |
+| `references/page-structure.md` | Eight page structures and what each forbids, plus a cross-project build log: a new build is checked against every logged build on six points |
+| `references/feeling-curve.md` | A one-line-per-section feeling curve written before building, one peak, an ending that resolves, and a cold feel check after the build |
+| `references/scroll-scenes.md` | The scroll plan, sixteen scene devices with components to start from, the scene recipe, reading rules, phones, and what the walk's flags mean |
 | `references/gsap-explorer/` | GSAP plugin notes, use-case routes and nine complete showcase effects |
 | `references/gsap-plugin-playbook/` | Per-plugin playbook: SplitText, Flip, DrawSVG, MorphSVG, MotionPath, Observer, ScrollSmoother, Draggable and more |
 | `assets/motion-lab-reference.html` | A single-file motion lab with more than twenty working sections. Open it in a browser to see each effect run |
 | `assets/design-brief.md`, `assets/tokens.css` | A brief template and a starting token set |
+| `assets/page-plan.md` | The plan each expressive build keeps beside the page: evidence, pictures, hero, 21st.dev section sources, scroll plan, named motion, the Impeccable review, rounds |
+| `assets/scene-runtime.js` | A small sticky-scene runtime: pinned stages, smoothed progress, copy that switches instead of scrubbing, sideways rails, reduced motion. No dependencies |
+| `scripts/check-plan.mjs` | Checks three paired art directions, the selected hero, section evidence and scroll plan. At handoff, checks the final comparison, every boundary and the review rounds. |
+| `scripts/photo-sheet.mjs` | Draws every candidate photograph at its desktop and phone crop with the headline area outlined, and measures the pixels kept, type contrast, busyness, and how the chosen set matches |
 | `scripts/audit-ui.mjs` | A static scan for motion and accessibility anti-patterns |
+| `scripts/scroll-walk.mjs` | A Playwright walk that screenshots every section, pinned spans included, builds a contact sheet, and flags a hero the scroll barely changes, text that is half-faded where a reader stops, pins that hold still, drawings that finish after the reader has passed, near-empty frames, and horizontal overflow |
 
 ## Static scan
 
@@ -99,6 +109,15 @@ node scripts/audit-ui.mjs <dir>
 ```
 
 The scan matches text. It cannot see what triggers an animation, so treat its findings as lines to look at, not verdicts. For example, it reports every CSS transition on `width` or `height`, including a one-shot morph on a state change, which the skill allows.
+
+## Scroll walk
+
+```bash
+npm i -D playwright-core
+node scripts/scroll-walk.mjs --url http://localhost:3000 --out ./walk
+```
+
+It writes `frames/`, `sheet.png` and `report.json`. Run it three times: desktop, phone (`--width 390 --height 844`) and `--reduced-motion`. Then look at the contact sheet yourself; the flags point at places to check, not verdicts.
 
 ## Notes
 

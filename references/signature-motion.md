@@ -1,6 +1,6 @@
 # Signature motion: the lab catalog
 
-The bundled motion lab (`assets/motion-lab-reference.html`, single file; sections 00–06 are vanilla, sections 07–12 use GSAP 3.15.1 with ScrollTrigger, SplitText, ScrambleText, DrawSVG, MorphSVG and MotionPath from pinned jsDelivr URLs) is this skill's core pattern library for expressive surfaces. It is a working page: every effect below runs in a browser as shipped, and each entry names the element ids, CSS selectors, and functions to search for in the file. Reach for effects by name, take the actor, correct the listed defect, and compose several into a hero sequence and a scroll set piece. Expressive pages (landing, marketing, launch, portfolio, experiential) are required to use at least a hero sequence of several coordinated actors, one scroll-driven set piece, and three or more signature micro-interactions; this file is where those come from.
+The bundled motion lab (`assets/motion-lab-reference.html`, single file; sections 00–06 are vanilla, sections 07–12 use GSAP 3.15.1 with ScrollTrigger, SplitText, ScrambleText, DrawSVG, MorphSVG and MotionPath from pinned jsDelivr URLs) is this skill's core pattern library for expressive surfaces. It is a working page: every effect below runs in a browser as shipped, and each entry names the element ids, CSS selectors, and functions to search for in the file. Reach for effects by name, take the actor, correct the listed defect, and compose several into a hero sequence and a scroll set piece. Expressive pages (landing, marketing, launch, portfolio, experiential) are required to use a hero sequence of several coordinated actors, a scroll plan with a different device in each scene (`scroll-scenes.md`), and three or more signature micro-interactions; this file is where the named effects come from.
 
 **Finding code in the lab.** Entries cite things you can search for in `assets/motion-lab-reference.html`: an element `id="…"`, a CSS selector, a function name, a snippet key, or a banner comment. They do not cite line numbers, because the file keeps growing and numbers go stale. Section ids in page order: `hero-section`, `bento-section`, `scroll-section`, `micro-section`, `advanced-section`, `pinned-section` (07), `splittext-section` (08), `gallery-section` (09), `nav-section` (10), `svg-story-section` (11), `shader-section` (12), `flipvt-section` (13), `lenis-section` (14), `scrolldriven-section` (15), `physics-section` (16), `statemachine-section` (17), `stream-section` (18), `easelab-section` (19), `observer-section` (20), `flipdetail-section` (21). The JS for sections 07–12 begins at the banner `12B. SECTIONS 07–12` (shared clock, `gsap.matchMedia()` contexts, the `LAB_GSAP_CLEANUP` registry); the master loop is `function animateLoop`, driven by `gsap.ticker`. Sections 13–21 are cataloged in §13; complete effects from the GSAP Explorer site are in §14.
 
@@ -237,11 +237,11 @@ See 7.3; it works as a hero figure when the hero is an arrangement that reorgani
 
 ```js
 const split = SplitText.create(".statement", { type: "words" });
-gsap.fromTo(split.words, { opacity: 0.15 }, { opacity: 1, ease: "none", stagger: 0.05,
+gsap.fromTo(split.words, { color: "var(--ink-muted)" }, { color: "var(--ink)", ease: "none", stagger: 0.05,   // both colors pass 4.5:1
   scrollTrigger: { trigger: ".statement", start: "top 80%", end: "bottom 45%", scrub: true } });
 ```
 
-- **Correct**: the lab splits with `innerHTML` on a plain string, which destroys inline markup and links; use SplitText or `Intl.Segmenter`. The color flip at 0.85 makes words flicker as the threshold crosses; animate opacity only and keep one color. It runs from a scroll listener with a rect read; ScrollTrigger above. Once fully read the text stays static; never re-dim on backscroll past the end (`scrub` keeps it reversible while in range, which is fine). Reduced motion: opacity 1.
+- **Correct**: the lab splits with `innerHTML` on a plain string, which destroys inline markup and links; use SplitText or `Intl.Segmenter`. Words at 15% opacity cannot be read where the visitor stops, and the color flip at 0.85 flickers as the threshold crosses; move between two readable colors instead. It runs from a scroll listener with a rect read; ScrollTrigger above. Once fully read the text stays static; never re-dim on backscroll past the end (`scrub` keeps it reversible while in range, which is fine). Reduced motion: full ink.
 
 ### 5.3 Velocity-reactive kinetic marquee
 
@@ -268,9 +268,9 @@ gsap.ticker.add((t, dtMs) => {
 
 - **Lab**: Section 07, `#pinned-section` (stage `id="pin-stage"`: readouts, progress rail, SVG figure `id="pin-figure"`, four `.pin-chapter` chapters), CSS `.pin-stage`/`.pin-chapter`/`.is-static`, JS `initPinnedSetPiece`, snippet key `'gsap-pin'`. `ScrollTrigger` pins the stage for `end: "+=300%"` with `scrub: 0.8`; one timeline moves four actors (packet `x`, track `strokeDashoffset`, node rings and cores, chapter copy, progress rail `scaleX`, grid `y` parallax); labels `ingress`, `auth`, `compute`, `egress`, `settled` at 0–4 s; `snap: { snapTo: "labels", inertia: false }`; `onUpdate` writes a progress percentage and the current label.
 - **Communicates**: a process with stages; the product's idea made physical, one chapter at a time.
-- **Fits**: the one scroll set piece every expressive page needs (recipe §11). Replace the packet-and-nodes figure with the concept figure; keep the structure.
+- **Fits**: the peak scene of a page whose concept is a process (recipe §11). Replace the packet-and-nodes figure with the concept figure; keep the structure.
 - **Adapt**: the snippet is complete; the stage CSS is `height: calc(100dvh - 6.5rem); overflow: clip` with `start: "top 80px"` so the pinned box sits under a fixed header, and on phones the figure row takes `minmax(0, 1fr)` with the chapters stacked below (`grid-rows-[minmax(0,1fr)_auto]`).
-- **Correct**: five things the lab build gets right that adaptations usually miss. (1) Chapter *i* finishes entering **at** its label (`fromTo` at `i − 0.27`, previous chapter out at `i − 0.5`), because snapping rests exactly on labels and a `fromTo` that starts at the label leaves the rest position with no copy. (2) The first chapter is `set` visible at 0 so the stage reads before any scroll. (3) The label readout is `tl.previousLabel(self.progress × tl.duration() + 0.001)`, not `tl.currentLabel()`, which lags by the scrub duration. (4) `inertia: false` on the snap: with inertia, a fast flick projects past the next label to the end; nearest-label is what chapters want. (5) The page's `scroll-behavior: smooth` would smooth every `scrollTo` the snap tween writes, so `html.st-snapping { scroll-behavior: auto !important }` is toggled from the snap's `onStart`/`onComplete`/`onInterrupt` (`LAB_SNAP_HOOKS`); on your own page simply do not ship `scroll-smooth`. Reduced motion: `.is-static` (height auto, chapters `position: static` and visible), figure at the end state, no pin. On phones the bottom padding is `pb-16` so the lab's fixed HUD never covers the last line of copy. Cleanup: `mm.revert()`.
+- **Correct**: the lab scrubs its chapter copy and relies on snapping to land on a readable state. On a page without snap, take the copy out of the scrubbed timeline and switch it by class as in §11. Five things the lab build gets right that adaptations usually miss. (1) Chapter *i* finishes entering **at** its label (`fromTo` at `i − 0.27`, previous chapter out at `i − 0.5`), because snapping rests exactly on labels and a `fromTo` that starts at the label leaves the rest position with no copy. (2) The first chapter is `set` visible at 0 so the stage reads before any scroll. (3) The label readout is `tl.previousLabel(self.progress × tl.duration() + 0.001)`, not `tl.currentLabel()`, which lags by the scrub duration. (4) `inertia: false` on the snap: with inertia, a fast flick projects past the next label to the end; nearest-label is what chapters want. (5) The page's `scroll-behavior: smooth` would smooth every `scrollTo` the snap tween writes, so `html.st-snapping { scroll-behavior: auto !important }` is toggled from the snap's `onStart`/`onComplete`/`onInterrupt` (`LAB_SNAP_HOOKS`); on your own page simply do not ship `scroll-smooth`. Reduced motion: `.is-static` (height auto, chapters `position: static` and visible), figure at the end state, no pin. On phones the bottom padding is `pb-16` so the lab's fixed HUD never covers the last line of copy. Cleanup: `mm.revert()`.
 
 ### 5.5 Horizontal pinned gallery with `containerAnimation` and velocity skew
 
@@ -515,20 +515,19 @@ Rules the recipe obeys: the figure (concept) leads, type follows 350 ms later, t
 
 ## 11. Recipe: a pinned set piece from lab actors
 
-The exploded stack (5.1) as a pinned chapter with synchronized copy. Stage is `height: 100dvh`; figure sized `min(60vw, 64dvh)` on desktop, `min(72vw, 44dvh)` on phones with the chapters stacked below it inside the pinned box.
+The exploded stack (5.1) as a pinned chapter with synchronized copy. Stage is `height: 100svh` and the figure fills it; the chapters share one fixed place on the stage, and their copy is switched, never scrubbed.
 
 ```js
 gsap.matchMedia().add({ full: "(prefers-reduced-motion: no-preference)", reduce: "(prefers-reduced-motion: reduce)" }, (ctx) => {
   const layers = gsap.utils.toArray(".stage .layer"), chapters = gsap.utils.toArray(".stage .chapter");
-  if (ctx.conditions.reduce) { gsap.set(layers, { z: (i) => (i - 1) * 60 }); gsap.set(chapters, { autoAlpha: 1 }); return; }
+  const show = (n) => chapters.forEach((c, i) => c.classList.toggle("is-on", i === n));       // CSS fades .chapter on a 300 ms timer
+  if (ctx.conditions.reduce) { gsap.set(layers, { z: (i) => (i - 1) * 60 }); chapters.forEach((c) => c.classList.add("is-on")); return; }
 
-  const tl = gsap.timeline({ scrollTrigger: { trigger: ".stage", start: "top top", end: "+=250%", pin: true, scrub: 0.6, anticipatePin: 1 } });
-  tl.to(layers, { z: (i) => (i - 1) * 90, ease: "none", duration: 1, stagger: 0.06 }, 0);          // Move
-  chapters.forEach((c, i) => {                                                                          // Settle, then Annotate
-    const at = 0.2 + i * (0.7 / chapters.length);
-    tl.fromTo(c, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: "power2.out" }, at)
-      .to(c, { autoAlpha: 0, y: -12, duration: 0.1 }, at + 0.7 / chapters.length - 0.08);
-  });
+  show(0);                                                                                     // readable before the first scroll
+  gsap.timeline({ scrollTrigger: { trigger: ".stage", start: "top top", end: "+=250%", pin: true, scrub: 0.6, anticipatePin: 1,
+    onUpdate: (self) => show(Math.min(chapters.length - 1, Math.floor(self.progress * chapters.length))) } })
+    .to(layers, { z: (i) => (i - 1) * 90, ease: "none", duration: 0.6, stagger: 0.06 }, 0)     // separate
+    .to(".stage .figure", { rotateZ: 14, scale: 1.12, ease: "none", duration: 1 }, 0);         // one slow move spans the whole pin
 });
 ```
 

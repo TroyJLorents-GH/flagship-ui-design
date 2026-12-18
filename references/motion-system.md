@@ -20,7 +20,7 @@ In software engineering a state change is instantaneous (`isOpen = true`). In in
 
 - **Hierarchy of attention.** Each beat has one Primary Actor (the dominant movement), optionally one Secondary Follower (reacts 60–120 ms later: a callout line, a label), and Static Anchors (grid hairlines, pinned header, persistent nav) that give the eye a reference. Without an anchor, camera or parallax movement feels like the whole page sliding.
 - **Initiation vs settlement.** Objects overcome static friction quickly and spend most of the duration decelerating. That is why strong ease-out curves read as both responsive and luxurious.
-- **Expressive surfaces have a floor, quiet surfaces a cap.** A landing, launch, portfolio, or experiential page needs a hero sequence of several actors, one scroll set piece, and named micro-interactions (`signature-motion.md`); a page that only fades things up is a failed page there. Apps, dashboards, docs, and reading surfaces keep motion quiet: one hero treatment, one nav idea, two or three micro-interactions.
+- **Expressive surfaces carry a scroll plan, quiet surfaces a cap.** A landing, launch, portfolio, or experiential page has a hero whose first scroll shows more of its picture, one held chapter, and a scene in the second half (`scroll-scenes.md`), with micro-interactions on the primary action, navigation, and forms (`signature-motion.md`); a large sharp photograph that sits still is a complete section. Apps, dashboards, docs, and reading surfaces keep motion quiet: one hero treatment, one nav idea, two or three micro-interactions.
 - **Restraint still applies inside the choreography**: lock text once it has entered, keep the UI around a complex subject razor-quiet, alternate pinned spectacle with normal-flow reading so scroll fatigue does not set in. Restraint is about where the eye rests, not about how much the page is allowed to move.
 - **Fluid interface rules** (Apple WWDC18): instant response, continuous feedback, interruptible, redirectable, natural mapping. Material 3: informative, focused, expressive. Everything below serves those.
 
@@ -37,7 +37,7 @@ In software engineering a state change is instantaneous (`isOpen = true`). In in
 | Scroll reveal | 500–800 ms | — | translate 24–40 px, trigger 10–20% in view, once, no re-trigger on backscroll |
 | Hero sequence (expressive) | 1.2–1.8 s total | — | 3–6 actors on one labeled timeline: figure leads, lines ~350 ms later, CTA last; headline legible by ~0.6 s; CTA interactive from first paint |
 | Hero intro (quiet) | ≤800 ms total | — | headline + sub + CTA; CTA last |
-| Pinned set piece | 200–300% viewport | — | `scrub: 0.6–1`; linear tweens inside; copy chapters synced to figure states |
+| Pinned set piece | 200–400% viewport | — | `scrub: true` under a smoothing layer, `0.4–0.8` without; linear tweens inside, spread over the whole pin; copy chapters switch on a timer at the figure's states |
 | Number counters | 600–1000 ms | — | ease-out, `tabular-nums` |
 | Marquee / ambient loop | 20–60 s | — | linear; pause on hover, off-screen, hidden tab |
 

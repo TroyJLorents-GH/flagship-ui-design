@@ -66,7 +66,7 @@
     <div class="diagram-container">
       <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flagship-architecture-title flagship-architecture-desc">
         <title id="flagship-architecture-title">flagship-ui-design skill architecture</title>
-        <desc id="flagship-architecture-desc">A UI request triggers SKILL.md, which hands hero-only work to the hero-design skill, loads motion, GSAP and design references on demand, consults research tools, and verifies with the audit-ui script; the motion references cite effects in the bundled motion lab.</desc>
+        <desc id="flagship-architecture-desc">A UI request triggers SKILL.md, which hands heroes to the hero-design skill, loads motion and scroll-scene, GSAP, page-structure and feeling-curve, and design references on demand, consults research tools, and verifies with the plan check, the audit-ui static scan and rounds of scroll-walk screenshots; the motion references cite effects in the bundled motion lab.</desc>
         <defs>
           <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
             <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
@@ -82,7 +82,7 @@
         <!-- Content shifted up 32 to balance the top margin against the legend -->
         <g transform="translate(0,-32)">
         <!-- Zone: references (bg → zones → arrows → nodes) -->
-        <rect x="600" y="136" width="248" height="424" rx="8"
+        <rect x="600" y="136" width="248" height="456" rx="8"
               fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
         <rect x="688" y="140" width="72" height="12" rx="2" fill="#f5f5f5"/>
         <text x="724" y="149" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace"
@@ -93,35 +93,39 @@
         <line x1="200" y1="356" x2="296" y2="356" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
         <!-- SKILL.md → hero-design (top edge, straight up) -->
         <line x1="400" y1="304" x2="400" y2="240" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
-        <!-- SKILL.md → references: three fanned ports on the right edge (332 / 356 / 380) -->
-        <path d="M 504,332 H 556 Q 564,332 564,324 V 212 Q 564,204 572,204 H 624"
+        <!-- SKILL.md → references: four fanned ports on the right edge (320 / 344 / 368 / 392),
+             verticals alternate x=556 / x=580 so no two strokes cross -->
+        <path d="M 504,320 H 548 Q 556,320 556,312 V 212 Q 556,204 564,204 H 624"
               fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
-        <line x1="504" y1="356" x2="624" y2="356" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
-        <path d="M 504,380 H 556 Q 564,380 564,388 V 500 Q 564,508 572,508 H 624"
+        <path d="M 504,344 H 572 Q 580,344 580,336 V 324 Q 580,316 588,316 H 624"
+              fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 504,368 H 572 Q 580,368 580,376 V 420 Q 580,428 588,428 H 624"
+              fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 504,392 H 548 Q 556,392 556,400 V 532 Q 556,540 564,540 H 624"
               fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
         <!-- Motion references → assets -->
         <line x1="824" y1="204" x2="1000" y2="204" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
-        <!-- SKILL.md → research tools (bottom port 360, one bend left) -->
-        <path d="M 360,408 V 500 Q 360,508 352,508 H 200"
+        <!-- SKILL.md → research tools (bottom port 328, one bend left) -->
+        <path d="M 328,408 V 500 Q 328,508 320,508 H 200"
               fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
-        <!-- SKILL.md → audit-ui.mjs (bottom port 440, straight down) -->
-        <line x1="440" y1="408" x2="440" y2="472" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- SKILL.md → verify scripts (bottom port 448, straight down) -->
+        <line x1="448" y1="408" x2="448" y2="472" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
 
         <!-- Arrow labels (opaque masks, 6–10px off the stroke) -->
         <rect x="222" y="336" width="52" height="12" rx="2" fill="#f5f5f5"/>
         <text x="248" y="345" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TRIGGERS</text>
 
         <rect x="408" y="266" width="60" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="438" y="275" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">HERO-ONLY</text>
+        <text x="438" y="275" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">HERO</text>
 
         <rect x="882" y="184" width="60" height="12" rx="2" fill="#f5f5f5"/>
         <text x="912" y="193" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CITES IDS</text>
 
-        <rect x="304" y="448" width="48" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="328" y="457" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LOOKUP</text>
+        <rect x="268" y="448" width="48" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="292" y="457" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LOOKUP</text>
 
-        <rect x="448" y="434" width="44" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="470" y="443" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">VERIFY</text>
+        <rect x="456" y="434" width="44" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="478" y="443" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">VERIFY</text>
 
         <!-- Node: Request (input) -->
         <rect x="40" y="320" width="160" height="72" rx="6" fill="#f5f5f5"/>
@@ -158,25 +162,34 @@
         <text x="646" y="185" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">REF</text>
         <text x="724" y="206" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Motion</text>
         <text x="724" y="220" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">motion-system · signature-motion</text>
-        <text x="724" y="232" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">scroll-and-3d · aether-lab</text>
+        <text x="724" y="232" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">scroll-scenes · scroll-and-3d</text>
 
         <!-- Node: GSAP references -->
-        <rect x="624" y="320" width="200" height="72" rx="6" fill="#f5f5f5"/>
-        <rect x="624" y="320" width="200" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <rect x="632" y="328" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
-        <text x="646" y="337" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">REF</text>
-        <text x="724" y="358" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">GSAP</text>
-        <text x="724" y="372" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">plugin playbook · explorer</text>
-        <text x="724" y="384" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">field guide · eases</text>
+        <rect x="624" y="280" width="200" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="624" y="280" width="200" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="632" y="288" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="646" y="297" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">REF</text>
+        <text x="724" y="318" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">GSAP</text>
+        <text x="724" y="332" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">plugin playbook · explorer</text>
+        <text x="724" y="344" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">field guide · eases</text>
+
+        <!-- Node: Structure & feel references (new) -->
+        <rect x="624" y="392" width="200" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="624" y="392" width="200" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="632" y="400" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="646" y="409" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">REF</text>
+        <text x="724" y="430" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Structure &amp; feel</text>
+        <text x="724" y="444" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">page-structure · build log</text>
+        <text x="724" y="456" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">feeling-curve · feel check</text>
 
         <!-- Node: Design & QA references -->
-        <rect x="624" y="472" width="200" height="72" rx="6" fill="#f5f5f5"/>
-        <rect x="624" y="472" width="200" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <rect x="632" y="480" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
-        <text x="646" y="489" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">REF</text>
-        <text x="724" y="510" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Design &amp; QA</text>
-        <text x="724" y="524" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">direction · patterns · surfaces</text>
-        <text x="724" y="536" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">quality-bar · perf-a11y · stack</text>
+        <rect x="624" y="504" width="200" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="624" y="504" width="200" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="632" y="512" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="646" y="521" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">REF</text>
+        <text x="724" y="542" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Design &amp; QA</text>
+        <text x="724" y="556" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">direction · patterns · surfaces</text>
+        <text x="724" y="568" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">quality-bar · perf-a11y · stack</text>
 
         <!-- Node: Assets (store) -->
         <rect x="1000" y="168" width="240" height="72" rx="6" fill="#f5f5f5"/>
@@ -185,7 +198,7 @@
         <text x="1026" y="185" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ASSET</text>
         <text x="1120" y="206" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Motion lab + starters</text>
         <text x="1120" y="220" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">motion-lab-reference.html</text>
-        <text x="1120" y="232" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">tokens.css · design-brief.md</text>
+        <text x="1120" y="232" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">scene-runtime · page-plan · tokens</text>
 
         <!-- Node: Research tools (external) -->
         <rect x="40" y="472" width="160" height="72" rx="6" fill="#f5f5f5"/>
@@ -196,14 +209,14 @@
         <text x="120" y="524" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Refero · Mobbin</text>
         <text x="120" y="536" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">21st CLI · Impeccable</text>
 
-        <!-- Node: audit-ui.mjs (script) -->
-        <rect x="376" y="472" width="128" height="72" rx="6" fill="#f5f5f5"/>
-        <rect x="376" y="472" width="128" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <rect x="384" y="480" width="40" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
-        <text x="404" y="489" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SCRIPT</text>
-        <text x="440" y="510" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">audit-ui.mjs</text>
-        <text x="440" y="524" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">static scan</text>
-        <text x="440" y="536" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">motion + a11y</text>
+        <!-- Node: verify scripts (audit-ui.mjs + scroll-walk.mjs) -->
+        <rect x="368" y="472" width="160" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="368" y="472" width="160" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="376" y="480" width="44" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="398" y="489" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SCRIPTS</text>
+        <text x="448" y="510" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Verify scripts</text>
+        <text x="448" y="524" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">check-plan · audit-ui</text>
+        <text x="448" y="536" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">scroll-walk · rounds</text>
 
         <!-- Callout (margin, dashed leader to the references zone) -->
         <text x="1008" y="436" fill="#2d3142" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">Only SKILL.md is read up front;</text>

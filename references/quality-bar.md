@@ -19,7 +19,7 @@ The checklist to review against, condensed from a 140-point audit. Use it as acc
 
 | Surface | Must be true |
 |---|---|
-| Hero | Clear proposition, authentic visual, obvious action, fast primary content, mobile art direction; on expressive surfaces: a figure the product owns, a construction that is not headline-beside-card, and a multi-actor sequence visible in captured frames |
+| Hero | Clear proposition, authentic visual, obvious action, fast primary content, mobile art direction; on expressive surfaces: a photograph or real surface chosen before the layout (`photography.md`), a construction from `SKILL.md` §3, and a first scroll that shows more of the picture |
 | Sections | Logical story, useful headings, varied but coherent composition, real evidence, accessible structure |
 | Navigation | Current location, descriptive labels, keyboard and touch, deep links, back/forward, focus and scroll restoration |
 | Pagination | Current page, sensible range, prev/next, clear disabled state, preserved filters/sort, URL state |
@@ -28,7 +28,7 @@ The checklist to review against, condensed from a 140-point audit. Use it as acc
 | Modal / sheet | Correct label, focus lifecycle, dismissal, scroll handling, keyboard and insets, safe areas |
 | Table / chart | Units and headings, meaningful selection and sort, responsive behavior, keyboard and textual alternatives |
 | Empty / loading / error | Explain the state and the next action; preserve layout and work; useful retry |
-| Motion | Purpose, consistent timing, interruption and reversal, bounded cost, meaningful reduced-motion equivalent; on expressive surfaces the floor is met (hero sequence, one pinned set piece, 3+ named micro-interactions) and fade-up is not the only motion |
+| Motion | Purpose, consistent timing, interruption and reversal, bounded cost, meaningful reduced-motion equivalent; on expressive surfaces the scroll plan is met (a hero scene, one held chapter, a scene in the second half, pricing and forms still), copy is fully readable wherever the reader stops, and every pin changes its picture across its whole length |
 
 ## 2. Purpose, content, trust
 
@@ -100,13 +100,13 @@ The checklist to review against, condensed from a 140-point audit. Use it as acc
 ## 6. Hero and landing sections
 
 - Product, audience, benefit, next action communicated promptly; demonstrative media keeps the message readable.
-- The first viewport could not be reskinned for another product by swapping copy; the hero figure is derived from what the product does (`SKILL.md` §1), and the construction is not the two-column headline-beside-card default (`SKILL.md` §3).
-- Captured frames during the hero and at several scroll depths show the figure, type, and CTA changing state; a page that reads as static fails on expressive surfaces.
+- The first viewport could not be reskinned for another business by swapping copy: its picture is this business's place, product, or surface (`SKILL.md` §1), and the construction is one from `SKILL.md` §3.
+- The first scroll shows more of the hero picture; every photograph on the page is sharp at its largest size, credited, and claims nothing untrue (`photography.md` §8).
 - No card with large dead space; no clipped or colliding text; no horizontal overflow at 390 px; copy never names a layout position.
-- Section headlines span the top of their section on two balanced lines at desktop width; none sit in a narrow column beside empty space.
+- Section headlines are set at display size with balanced wrapping; none sit small in a narrow column beside empty space.
 - Pinned stages keep header and figure together; live readouts stay on or beside the moving marker; labels near a marker read clearly as a range, title, or current value.
 - Every time, quantity, and span in copy agrees with the figure's data. Charts reach the end of their axis with first and last labels fully visible.
-- Product pages include a playable instrument with computed output, touch support, and a keyboard path.
+- Pages that sell a tool include a working piece of it, in its own section, with computed output, touch support, and a keyboard path.
 - Standard components such as pricing were sourced from 21st.dev or shaped with Impeccable, then adapted to the page; a plain three-card table fails.
 - Focused conversion path: one primary CTA, a sensible secondary.
 - Actual LCP content prioritized; decorative 3D and video progressive.

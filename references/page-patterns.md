@@ -1,6 +1,6 @@
 # Page patterns
 
-Per-archetype motion floors and caps with acceptance criteria, then the section-by-section playbook: what the signature pattern is, how it is built in 2026, and the trap in each. Expressive archetypes (landing, marketing, launch, portfolio, experiential) have a floor: a hero sequence of several actors, one scroll set piece, three or more named micro-interactions (`signature-motion.md`). Quiet archetypes (apps, dashboards, docs, commerce flows) have a cap: one hero treatment, one navigation idea, two or three micro-interactions, CSS elsewhere.
+Per-archetype composition and motion with acceptance criteria, then the section-by-section playbook: what the signature pattern is, how it is built in 2026, and the trap in each. Expressive archetypes (landing, marketing, launch, portfolio, experiential) are photographed and art-directed: real pictures chosen before the layout (`photography.md`), a hero whose first scroll shows more of its picture, one held chapter, and a few considered micro-interactions (`scroll-scenes.md`, `signature-motion.md`). Quiet archetypes (apps, dashboards, docs, commerce flows) have a cap: one hero treatment, one navigation idea, two or three micro-interactions, CSS elsewhere.
 
 ## Contents
 
@@ -19,8 +19,8 @@ Per-archetype motion floors and caps with acceptance criteria, then the section-
 
 | Archetype | Composition | Motion (floor for expressive, cap for quiet) | Validate first |
 |---|---|---|---|
-| Landing / marketing / launch (expressive) | A concept figure the product owns; a hero construction from `SKILL.md` §3, never the two-column split; semantic content, authored type and media | Floor: hero sequence of 3–6 actors on one timeline, one pinned scroll set piece that makes the concept physical, 3+ named micro-interactions; secondary content reveals once | First viewport does not read as a template at 1440 and 390; hero and scroll frames show motion; LCP; CTA; no horizontal overflow on phone |
-| Portfolio / experiential (expressive) | Strong art direction; GSAP, and a graphics engine where the concept needs it | Floor as above, plus spatial transitions and camera movement; authored scroll chapters alternated with reading | Direct access to content, keyboard, reduced-motion composition, GPU load |
+| Landing / marketing / launch (expressive) | Photographs chosen before the layout (`photography.md`); a hero construction from `SKILL.md` §3; standard sections built from 21st.dev components; authored type | The hero's first scroll shows more of its picture; one held chapter at the peak; one more scene in the second half; entrances once on a timer; micro-interactions on the primary action, navigation, and form feedback | First viewport reads as this business's own at 1440 and 390; every photograph sharp and credited; LCP; CTA; no horizontal overflow on phone |
+| Portfolio / experiential (expressive) | Strong art direction; GSAP, and a graphics engine where the concept needs it | As above, plus spatial transitions and camera movement where the work calls for them; chapters alternated with reading | Direct access to content, keyboard, reduced-motion composition, GPU load |
 | SaaS app (Linear / Vercel style) | Accessible primitives + tokens + query/state layer; Motion + shadcn/Base UI + cmdk + Sonner | Layout continuity (`layoutId` pills), dialogs, drag feedback, optimistic UI, tabular numerals, 1 px specular borders | Task throughput, forms, focus, error recovery, INP |
 | Dashboard | Tables/charts + query cache + virtualization | Filter transitions, selection continuity | Readability, units, large datasets, stale states, export |
 | Editorial / docs | Content-first renderer + search + readable type | Anchored navigation, restrained route transitions | Reading, search, deep links, font loading |
@@ -31,14 +31,15 @@ Per-archetype motion floors and caps with acceptance criteria, then the section-
 
 ## 2. Hero
 
-Acceptance: product, audience, benefit, and next action understood within seconds; the first viewport is unmistakably this product's (see the constructions in `SKILL.md` §3; a headline beside a card, mockup, or image is not an acceptable default on expressive surfaces); the hero headline centered unless the user asked for another alignment; real media (a photo, an actual product capture, a working interface) or an authored figure that is honestly a diagram or instrument, never a generated or drawn image standing in for the product; one primary CTA and a sensible secondary; LCP content prioritized (`fetchpriority="high"`, preloaded font, no lazy-load); separate mobile art direction (reframed, not stacked); no compulsory intro.
+Acceptance: product, audience, benefit, and next action understood within seconds; the first viewport is unmistakably this product's (the constructions in `SKILL.md` §3; two columns with a card or mockup beside the headline only when the user asks); the hero headline centered unless the user asked for another alignment; a photograph chosen by `photography.md`, an actual product capture, or a working interface, never a drawn or rendered scene standing in for a real place; one primary CTA and a sensible secondary; LCP content prioritized (`fetchpriority="high"`, preloaded font, no lazy-load); separate mobile art direction (reframed, not stacked); no compulsory intro.
 
-Expressive heroes are a sequence, not a treatment: the concept figure leads, headline lines follow about 350 ms later, CTA and eyebrow land last, nav settles, 1.2–1.8 s on one labeled timeline (`signature-motion.md` §10). The rows below are actors to combine, not alternatives to pick one of.
+An expressive hero's entrance is one short timeline: the picture is there from first paint, headline lines follow within about 350 ms, action and navigation settle last, 1.0–1.6 s in all (`signature-motion.md` §10). The rows below are treatments to choose from, one or two per hero.
 
 | Pattern | Build | Trap |
 |---|---|---|
 | Masked headline lines | SplitText `mask: "lines"` (or Motion `staggerChildren`) → `yPercent: 120→0`, optional `rotate: 1.5→0`, 30–40 ms stagger (80–100 ms for display sizes), `expo.out`; mask padding 0.1–0.15 em with negative margin so ascenders and descenders are not clipped; wait for `document.fonts.ready` | Characters stagger on a sentence; glyphs clipped by a tight mask; headline unreadable for 2 s |
-| Concept figure build | The product's own object mid-change (layers separating, a route resolving, a grid reorganizing) as the primary actor; DOM/SVG/canvas per `signature-motion.md` §4–5 | A generic orb, particle cloud, or glass card standing in for a figure |
+| Photograph with a push or an opening | `<picture>` from `photography.md` §9; scale 1 → 1.04–1.08 over the first scroll, or a framed picture growing to the full screen; ScrollTrigger with `scrub: true` under a smoothing layer | A dark layer over the whole picture; a zoom the pixels cannot afford |
+| Concept figure (no physical subject) | The product's own object mid-change (`concept-figures.md`); DOM/SVG/canvas per `signature-motion.md` §4–5 | A generic orb, particle cloud, or glass card standing in for a figure |
 | 3D object / product | Spline embed or R3F (`Float`, `Environment`, `ContactShadows`); poster first; DPR capped; `frameloop="demand"` idle | 15 MB scene before first paint |
 | Shader / mesh gradient background | Paper Shaders, Unicorn Studio, Stripe-style gradient, Three `ShaderMaterial` + simplex noise | Full-res on a 3× phone |
 | Video background | `<video muted autoplay loop playsinline poster>` AV1/HEVC, 6–10 s, ≤2 MB, darkening overlay, pause off-screen | Autoplay with sound; no poster |
@@ -71,12 +72,21 @@ Acceptance: current location visible, descriptive labels, keyboard and touch wor
 Acceptance: logical narrative (need → mechanism → evidence → objections → action), varied composition and density within one system, features shown working rather than as interchangeable icon cards, real proof with context, accessible structure (headings in order).
 
 - Bento: CSS Grid `grid-template-areas`, one dominant cell (at least 2× the others) showing the feature working, supporting cells asymmetric in size and density, Subgrid for cross-card alignment, nested radii (`R_outer = R_inner + padding`), each card hosting a live, self-contained micro-animation of a real feature; cursor spotlight on fine pointers only. A row of identical cards (icon, title, sentence) fails the anti-slop check; so does a card whose content fills well under half its area.
-- Section rhythm: alternate density and width (full-bleed set piece → single large statement in a narrow measure → dense bento → wide figure). Section padding via `clamp(3rem, 8vw, 8rem)`. On expressive pages one section is the pinned set piece (`scroll-and-3d.md` §4).
+- Section rhythm: alternate density and width (full-bleed set piece → single large statement in a narrow measure → dense bento → wide figure). Section padding via `clamp(3rem, 8vw, 8rem)`. On expressive pages the scroll plan sets which sections are scenes and which rest (`scroll-scenes.md` §1).
 - Animated beams / connectors: SVG paths with `stroke-dashoffset` + gradient; one per diagram.
 - Logo cloud / marquee: duplicated track, CSS `translateX(-50%)` keyframes, `mask-image` fade edges, pause on hover and off-screen; respects 2.2.2 (pause control if >5 s and informative).
-- Section headline: on expressive pages, spread across the top of the section in the display face on two balanced lines, with content below (`clamp()` size, `text-wrap: balance`, no forced `nowrap`). A narrow left column with empty space beside it fails the anti-slop check.
-- Playable instrument: a piece of the product the visitor operates, with drag, scrub, or input driving computed output and a live readout on labeled sample data. Use a real range input or arrow keys for the keyboard path, and make it work by touch. This is the standard for proof on a product page; a looping demo is not a substitute.
-- Pricing: do not hand-roll a plain table. Run `21st search "pricing components" --type component --limit 5`, compare two or three, `21st get <id>` the best (metered on the free tier), then rebuild it on this page's tokens, type, and easing so it looks native. If nothing fits or 21st.dev is unavailable, run Impeccable as the lead workflow on the pricing section. Keep monthly/yearly toggle with `layoutId` pill, NumberFlow prices, and "save 20%" badge where they apply; billing periods, limits, and exclusions stated. The same sourcing applies to other standard components (FAQ, comparison, testimonials, footer).
+- Section headline: display size in the display face, `text-wrap: balance`, in as many lines as the words need (`clamp()` size, no forced `nowrap`). A small headline in a narrow left column beside empty space is the generated look.
+- Playable instrument: a piece of the product the visitor operates, with drag, scrub, or input driving computed output and a live readout on labeled sample data. Use a real range input or arrow keys for the keyboard path, and make it work by touch. It belongs on a page that sells a tool, in its own section (`SKILL.md` §2); a looping demo is not a substitute.
+- Pricing: choose the form from the offer, open three real components of that form, and build from one of them. Find more with `21st search "pricing section" --type component --limit 20 --json`; open each `livePreviewUrl` and look at it running before `21st get <id>`.
+
+  | Offer | Form | Start from |
+  |---|---|---|
+  | One product with a quantity, or hardware plus a yearly plan | Calculator: quantity control, one large total that updates, what is included beside it | 28176 Volume Pricing Card, 28378 Seat-Based Pricing Slider, 27098 ROI Pricing Calculator |
+  | One plan with add-ons | Wide plan card with a side card for add-ons | 27100 Pricing With Usage Slider |
+  | Two to four tiers | Tiers with one emphasized and a billing toggle | 43206 Marketing Pricing, 47823 Pricing Interval, 6247 Pricing Section |
+  | The bill itself is the argument | Itemized receipt | 26309 Receipt Pricing |
+
+  Keep the component's spacing, hierarchy, and interaction; replace its tokens, type, figures, and copy. Record it under Section sources in `design/PLAN.md`, and put the built section beside the reference shot before calling it done: the built one looks at least as finished. When 21st.dev is unavailable, Impeccable leads the section. Keep monthly/yearly toggle with `layoutId` pill, NumberFlow prices, and "save 20%" badge where they apply; billing periods, limits, and exclusions stated. The same sourcing applies to other standard components (FAQ, comparison, testimonials, footer).
 - FAQ: `<details name>` + `interpolate-size` or `grid-template-rows: 0fr→1fr`; chevron rotates; answers real objections.
 - Comparison tables readable on mobile (stacked or scrollable with sticky first column).
 
@@ -109,7 +119,7 @@ Acceptance: logical narrative (need → mechanism → evidence → objections �
 | Glass / liquid glass | `surfaces-and-materials.md` §6; refraction sparingly |
 | Flip card | `rotateY(180deg)` + `backface-visibility: hidden` |
 
-Images: AVIF default (WebP fallback), `srcset`/`sizes`, `<picture>` art direction, `loading="lazy"` below the fold only, `decoding="async"`, width/height set, LQIP/ThumbHash placeholders.
+Images: AVIF default (WebP fallback), `srcset`/`sizes`, `<picture>` art direction, `loading="lazy"` below the fold only, `decoding="async"`, width/height set, LQIP/ThumbHash placeholders. Choosing, cropping, moving and crediting photographs: `photography.md`.
 
 ## 7. Overlays, forms, feedback
 

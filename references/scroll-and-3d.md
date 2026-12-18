@@ -1,6 +1,6 @@
 # Scroll choreography and 3D
 
-Scroll storytelling, pinning, smooth scroll integration, image-sequence scrubbing, Three.js/R3F budgets, the Blender-to-web pipeline, and the 3D-to-2D callout bridge. For individual GSAP plugin demos, use `gsap-plugin-playbook/PLAYBOOK.md`.
+Plan the page's scenes with `scroll-scenes.md` first; this file has the mechanics. Scroll storytelling, pinning, smooth scroll integration, image-sequence scrubbing, Three.js/R3F budgets, the Blender-to-web pipeline, and the 3D-to-2D callout bridge. For individual GSAP plugin demos, use `gsap-plugin-playbook/PLAYBOOK.md`.
 
 ## Contents
 
@@ -37,9 +37,9 @@ Ask the user only if the answer changes this table. Otherwise assume: mid-range 
 | Horizontal runway in a vertical page | Pin wrapper and tween `xPercent`, or CSS scroll-snap on x with `scroll-timeline` progress bar |
 | Image-sequence scrub | §5 |
 | Scroll-scrubbed Lottie/Rive | `goToAndStop()` / Rive number input from ScrollTrigger progress |
-| Stacking cards | `position: sticky; top: 4rem` per card; scale 0.92 and `filter: brightness()` on earlier cards from `view()` or ScrollTrigger |
-| Text reveal on scroll | SplitText lines + `ScrollTrigger.batch`, or `view()` with `animation-range: entry 0% entry 60%`; once |
-| Per-word reading illumination | word spans opacity 0.15→1 as the reading line passes; `view()` timeline or scrub; stays static once read |
+| Stacking cards | `position: sticky; top: 4rem` per card; scale 0.92 and a black overlay child whose opacity rises on earlier cards, from `view()` or ScrollTrigger |
+| Text reveal on scroll | SplitText lines + `ScrollTrigger.batch` with `once: true`, or `[data-reveal]` in `assets/scene-runtime.js`: plays once on a timer, finished before the text reaches mid-screen |
+| Per-word reading illumination | word spans move from a readable muted color to full ink (both ≥ 4.5:1) as the reading line passes; stays static once read |
 | Scroll progress bar | `animation-timeline: scroll(root)` — three lines of CSS |
 | Hide-on-scroll-down header | GSAP `Observer` direction callbacks or `scroll-state(stuck)` + class |
 | Velocity skew / stretch | Read `lenis.velocity` or a ScrollTrigger instance's `getVelocity()` (`self.getVelocity()` in `onUpdate`; there is no static form), damp, `skewY` or `scaleY` ≤14°, return to 0 |
@@ -68,9 +68,10 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 ## 4. Pinned chapters: rules
 
-- Expressive pages need at least one pinned set piece that makes the product's concept physical (the figure changes state as the visitor scrolls; copy chapters annotate each state). Alternate it with normal-flow reading; one pinned chapter per screen-height of reading is the ceiling, because scroll fatigue is real. Quiet surfaces pin nothing.
+- The scroll plan (`scroll-scenes.md` §1) decides which sections pin. Pinned length stays within 60% of the page, with a resting section between long pins. Quiet surfaces pin nothing.
+- Chapter copy is outside the scrubbed timeline. `onUpdate` picks the chapter from progress and toggles a class; a 250–400 ms CSS transition does the fade. Every chapter range touches the next one, and the last holds to the end of the pin.
 - Pin length 200–350% viewport; `scrub: 0.5–1` so wheel ticks are smoothed by the damped catch-up (linear tweens inside, the scrub supplies the easing). Worked recipe: `signature-motion.md` §11.
-- The stage is sized in `dvh`, never `vh`: `height: 100dvh`, figure `min(60vw, 64dvh)` on desktop and `min(72vw, 44dvh)` on phones with the chapters stacked inside the pinned box. Copy and figure must both be inside the viewport at 390 × 844 and 1440 × 900 at 0, 50, and 100% progress; verify with captured frames.
+- A pinned stage is `100svh` tall, so it does not resize when a phone's address bar collapses; paint the same ground on the track behind it. The picture fills the stage edge to edge, or at least 60% of it on desktop; on phones the copy has one fixed place inside the pinned box and the picture takes the rest. Copy and figure must both be inside the viewport at 390 × 844 and 1440 × 900 at 0, 50, and 100% progress; verify with captured frames.
 - Chapter copy never names a layout position ("the panel at right", "below the diagram"): at 390 px the figure is above the copy.
 - Header and figure are one group. Lay the stage out as a grid with `grid-template-rows: auto minmax(0, 1fr)` so the figure grows into the remaining height; do not center a fixed-size figure in leftover space, which leaves a dead band under the header.
 - The live value rides on the moving marker. Attach the readout to the playhead (same transform owner, or set in the same `onUpdate`), and flip or clamp it near the edges so it stays whole. A readout in a far corner forces the reader to look away from the thing they are scrubbing.
@@ -158,7 +159,7 @@ Six-layer motion prompt for components (also in `assets/design-brief.md`): conte
 ## 11. QA protocol for scroll and 3D
 
 - Frames, not screenshots: capture the set piece at 0, 50, and 100% progress and the page at 0/25/50/75/100% depth, at 1440 × 900 and 390 × 844. The figure must be in a different state in each set-piece frame with its copy in view; identical frames mean the chapter reads as static.
-- `document.documentElement.scrollWidth === innerWidth` at 390 px; copy and figure inside the `dvh` stage at both sizes; no text clipped by a mask or overlapping another text node.
+- `document.documentElement.scrollWidth === innerWidth` at 390 px; copy and figure inside the `svh` stage at both sizes; no text clipped by a mask or overlapping another text node.
 - Squint test (25% zoom, scroll): one unmistakable primary actor per beat.
 - Velocity curve: scrub slowly; objects initiate fast and settle soft, no robotic stops.
 - Typography stability: body copy still within 0.8 s and stationary while reading.
