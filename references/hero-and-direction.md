@@ -50,19 +50,21 @@ Inspect previews and real source or demos; metadata alone is not visual inspecti
 
 The rules these share:
 
-1. **The headline is centered by default.** Left-aligned or edge-anchored headlines are only used when Troy asks for one by name; an unrequested left-aligned headline counts as slop. Centering is not the problem with the slop hero; the badge, gradient, glow, and generic copy are.
+1. **The final headline is centered by default.** Explore other positions in the studies. Keep the requested alignment in the chosen design.
 2. **The image is the product or the service, a real photograph, specific to the place.** Never an abstract glow, a drawn scene, or a rendered landscape standing in for it. Choose it before composing (`photography.md`).
 3. **Display type is big, light to medium weight, and tightly set.** Size 80–120px on desktop, weight 350–500, tracking −3% to −8%, line height 0.9–0.96. Hierarchy comes from size and one style change (an italic serif word, a lighter line), not from bold or gradients.
 4. **The copy states facts only this business could say**: a year, places served, a quantity, a material.
 5. **One primary action plus one quiet text link.** No badge-pill eyebrow; at most a small caps label with a dot.
 
-Do not copy the reference heroes' headline placement; take their image, type, copy, and action traits only.
+Use the reference to test a specific decision. Keep the client's identity, facts and action.
 
 ## 3. The direction contract
 
-For an expressive full page, make three **static compositions** using the same facts and action before writing motion. Save paired desktop and phone renders in `design/directions/`. Vary scale, space, framing and type hierarchy. Palette swaps alone do not count. Compare centered and offset image crops when the subject suggests it. Keep the user's approved direction as the selection when one exists.
+For an expressive full page, make three **static compositions** using the same facts and action before writing motion. Save paired desktop and phone renders in `design/directions/`. Each direction must change the subject or the headline position relative to the other two. Three crops of the same subject under the same centered headline count as one. For a tool, the subject could be its editor, a result or the people using it. For type alone, vary the headline's anchor within the composition.
 
-Name the user's reference and the specific quality to match. If none was supplied, choose a relevant example and state why. Match the clarity of the first view, the strength of the evidence, the route to the action and the rhythm through the next two sections. Preserve the identity of the current business. A quiet inn and a software product need different evidence.
+If the user names a reference, test its defining move in one pair. For example, if a path leads to a building while type sits low on the left, test that relationship with the actual subject. For a motion reference, compose the first view around what the movement will reveal and retest in playback. If no reference was supplied, choose a relevant example and state why. Under Reference test, name the direction that tries the move. Describe the move in its composition entry.
+
+Compare the renders side by side at each width. Check what the visitor can identify, where the eye lands, the route to the action and the rhythm through the next two sections. The checker compares labels and file hashes. Only the rendered views show whether the ideas really differ. Keep the user's approved direction when one exists.
 
 Define a recognizable wordmark or existing logo treatment, a type detail, a color relationship and a consistent light or material quality. Express that identity again inside the page. Compare the chosen stills, then the completed page, against the same references at matching widths. Record any remaining gap. A direction contract describes visible choices.
 

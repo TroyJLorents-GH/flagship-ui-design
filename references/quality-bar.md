@@ -28,7 +28,7 @@ The checklist to review against, condensed from a 140-point audit. Use it as acc
 | Modal / sheet | Correct label, focus lifecycle, dismissal, scroll handling, keyboard and insets, safe areas |
 | Table / chart | Units and headings, meaningful selection and sort, responsive behavior, keyboard and textual alternatives |
 | Empty / loading / error | Explain the state and the next action; preserve layout and work; useful retry |
-| Motion | Purpose, consistent timing, interruption and reversal, bounded cost, meaningful reduced-motion equivalent; on expressive surfaces the scroll plan is met (a hero scene, one held chapter, a scene in the second half, pricing and forms still), copy is fully readable wherever the reader stops, and every pin changes its picture across its whole length |
+| Motion | Purpose, consistent timing, interruption and reversal, bounded cost and a meaningful reduced-motion equivalent. Check the first scroll and the pace through the second half. Each optional pin has a source and stays readable throughout its travel. |
 
 ## 2. Purpose, content, trust
 
@@ -104,7 +104,7 @@ The checklist to review against, condensed from a 140-point audit. Use it as acc
 - The first scroll shows more of the hero picture; every photograph on the page is sharp at its largest size, credited, and claims nothing untrue (`photography.md` §8).
 - No card with large dead space; no clipped or colliding text; no horizontal overflow at 390 px; copy never names a layout position.
 - Section headlines are set at display size with balanced wrapping; none sit small in a narrow column beside empty space.
-- Pinned stages keep header and figure together; live readouts stay on or beside the moving marker; labels near a marker read clearly as a range, title, or current value.
+- Each pin has a reason to hold and a visible change. Watch forward and reverse, then inspect the 25%, 50% and 75% stops (`scroll-scenes.md` §7). A clean, readable wipe passes. Check the header, figure, labels and credits for clipping or drift.
 - Every time, quantity, and span in copy agrees with the figure's data. Charts reach the end of their axis with first and last labels fully visible.
 - Pages that sell a tool include a working piece of it, in its own section, with computed output, touch support, and a keyboard path.
 - Standard components such as pricing were sourced from 21st.dev or shaped with Impeccable, then adapted to the page; a plain three-card table fails.

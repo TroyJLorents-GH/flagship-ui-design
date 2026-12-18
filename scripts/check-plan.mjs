@@ -35,7 +35,7 @@ const DEVICES = ["push in", "open up", "chapters", "depth planes", "assemble", "
 const section = (name) => (md.split(/\n(?=## )/).find((s) => s.toLowerCase().startsWith("## " + name.toLowerCase())) || "");
 const rows = (text) => text.split("\n").filter((l) => /^\s*\|/.test(l)).map((l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()))
   .filter((r) => !r.every((c) => /^:?-+:?$/.test(c))).slice(1);
-const empty = (v) => !v || /^\[[^\]]*\](?!\()$/.test(v.trim()) || /^(tbd|todo|n\/a|-)$/i.test(v.trim());
+const empty = (v) => !v || /^\[[^\]]*\](?!\()$/.test(v.trim()) || /^(tbd|todo|n\/a|[-–—])$/i.test(v.trim());
 
 // ---- pictures ---------------------------------------------------------------
 const pictures = rows(section("Pictures")).filter((r) => r.length >= 4 && !empty(r[0]));
@@ -71,7 +71,7 @@ for (const f of ["static comp 1440", "static comp 390"]) {
   if (!p || !find(p)) bad(`Hero: "${f}" does not point to an image that exists (${v}).`);
 }
 
-// ---- section sources --------------------------------------------------------
+// ---- art direction ---------------------------------------------------------
 const image = (v) => { const p = ((v || "").match(/[^\s`()[\]]+\.(png|jpe?g|webp)/i) || [])[0]; return p && find(p); };
 // Distinct files prevent a single image renamed six times from passing.
 // A reviewer still needs to judge the differences in composition.
@@ -79,28 +79,43 @@ const answer = (area, label) => section(area).split("\n").map(l => l.replace(/^\
   .find(l => l.startsWith(label + ":"))?.slice(label.length + 1).trim();
 for (const key of ["Brand", "Reference"])
   if (empty(answer("Evidence", key))) bad("Evidence: missing " + key + ".");
-const directions = rows(section("Art direction"));
-const chosen = directions.filter(r => /^chosen\b/i.test(r[4] || ""));
-if (directions.length < 3 || new Set(directions.map(r => r[0].toLowerCase())).size < 3)
-  bad("Art direction: compare three distinctly named compositions.");
-if (chosen.length !== 1) bad("Art direction: start exactly one decision with Chosen.");
-const seenImages = new Set();
+const label = (s = "") => s.trim().toLowerCase().replace(/[-_\s]+/g, " ");
+const directions = rows(section("Art direction")).map(([name, subject, position, composition, desktop, phone, decision]) =>
+  ({ name, subject, position, composition, desktop, phone, decision }));
+const names = new Set(directions.map(r => label(r.name)));
+if (directions.length < 3 || names.size !== directions.length)
+  bad("Art direction: compare at least three compositions with distinct names.");
+const referenceTest = answer("Art direction", "Reference test");
+if (empty(referenceTest) || !names.has(label(referenceTest)))
+  bad("Art direction: name the direction that tests the reference under Reference test.");
+const chosen = directions.filter(r => /^chosen\b/i.test(r.decision || ""));
+if (directions.every(r => r.decision !== undefined) && chosen.length !== 1)
+  bad("Art direction: start exactly one decision with Chosen.");
+const seenImages = new Set(), layouts = new Map();
 for (const row of directions) {
-  if (row.length < 5 || row.slice(0,5).some(empty)) bad("Art direction: complete every field for " + row[0] + ".");
-  for (const [i, width] of [[2,1440],[3,390]]) {
-    const shot = image(row[i]);
+  if (Object.values(row).some(empty)) {
+    bad(`Art direction "${row.name}": fill all seven fields including Subject and Headline position (see assets/page-plan.md).`);
+    continue;
+  }
+  const layout = JSON.stringify([label(row.subject), label(row.position)]);
+  if (layouts.has(layout))
+    bad(`Art direction: "${row.name}" repeats the subject and headline position of "${layouts.get(layout)}". Change one of them.`);
+  layouts.set(layout, row.name);
+  for (const [still, width] of [[row.desktop, 1440], [row.phone, 390]]) {
+    const shot = image(still);
     if (!shot || !fs.statSync(shot).isFile() || !fs.statSync(shot).size) {
-      bad("Art direction: missing " + width + " still for " + row[0] + ".");
+      bad("Art direction: missing " + width + " still for " + row.name + ".");
       continue;
     }
     const hash = createHash("sha256").update(fs.readFileSync(shot)).digest("hex");
-    if (seenImages.has(hash)) bad("Art direction: repeated still " + row[i] + ".");
+    if (seenImages.has(hash)) bad("Art direction: repeated still " + still + ".");
     seenImages.add(hash);
     if (row === chosen[0] && shot !== image(field("static comp " + width)))
       bad("Hero: use the chosen direction's " + width + " still.");
   }
 }
 
+// ---- section sources --------------------------------------------------------
 const sources = rows(section("Section sources")).filter((r) => r.length >= 6 && !empty(r[0]));
 for (const r of sources) {
   const [name, opened, from, kept, changed, shot] = r, need = /pric/i.test(name) ? 3 : 2;
@@ -113,35 +128,36 @@ for (const r of sources) {
 }
 
 // ---- scroll plan ------------------------------------------------------------
-const plan = rows(section("Scroll plan")).filter((r) => r.length >= 7).map((r) => ({ n: r[0], name: r[1], len: parseFloat(r[2]), pin: parseFloat(r[3]) || 0, device: r[4].replace(/`/g, "").toLowerCase(), change: r[5], stop: r[6], handoff: r[7] }));
+const plan = rows(section("Scroll plan")).map(([n, name, len, pin, device = "", change, stop, handoff, source]) =>
+  ({ n, name, len: Number(len), pin: pin ? Number(pin) : NaN, device: device.replace(/`/g, "").toLowerCase(), change, stop, handoff, source }));
 if (!plan.length) bad("Scroll plan: no rows.");
 else {
+  if (plan.some(s => !/^\d+$/.test(s.n)) || new Set(plan.map(s => s.n)).size !== plan.length)
+    bad("Scroll plan: number each section once so joins and pin reviews identify the right section.");
   for (const s of plan) {
     if (empty(s.name) || empty(s.device)) { bad(`Scroll plan row ${s.n}: section or device is blank.`); continue; }
-    if (!(s.len > 0)) bad(`Scroll plan "${s.name}": length in viewport heights is missing.`);
+    if (!Number.isFinite(s.len) || s.len <= 0) bad(`Scroll plan "${s.name}": length in viewport heights is missing.`);
+    if (!Number.isFinite(s.pin) || s.pin < 0 || s.pin > s.len || (s.device === "none" && s.pin))
+      bad(`Scroll plan "${s.name}": invalid pinned length. Use 0 for normal flow.`);
+    if (s.pin > 0 && (empty(s.source) || /^none$/i.test(s.source)))
+      bad(`Scroll plan "${s.name}": name what supplies the changing states under Pin source, or use 0 for normal flow.`);
     if (s.device === "none") continue;
     if (!DEVICES.includes(s.device) && !/^new: ?\S/.test(s.device)) bad(`Scroll plan "${s.name}": "${s.device}" is not a device. Use one of: ${DEVICES.join(", ")}, or "new: <name>".`);
     if (empty(s.change) || !/→|->/.test(s.change)) bad(`Scroll plan "${s.name}": describe the change as "from → to".`);
     if (empty(s.stop)) bad(`Scroll plan "${s.name}": say what is readable wherever the visitor stops.`);
   }
   const scenes = plan.filter((s) => s.device && s.device !== "none" && !empty(s.device));
-  if (scenes.length < 2) bad(`Scroll plan: ${scenes.length} scene; the hero and one held chapter are the least a page needs.`);
-  if (plan.length >= 6 && !plan.slice(Math.ceil(plan.length / 2)).some((s) => scenes.includes(s))) bad("Scroll plan: nothing happens in the second half of the page.");
+  if (plan.length >= 6 && !plan.slice(Math.ceil(plan.length / 2)).some((s) => scenes.includes(s)))
+    console.warn("Review the second half in normal flow. Vary scale or pacing if the sections feel repetitive.");
   for (const s of scenes) if (/pric|faq|question|form\b/i.test(s.name)) bad(`Scroll plan "${s.name}": prices, answers and forms are ordinary sections; use none.`);
   if (plan[0].device === "none") bad("Scroll plan: the hero is not a scene.");
-  if (!plan.slice(1).some(s => scenes.includes(s) && s.pin > 0))
-    bad("Scroll plan: give one later chapter a meaningful hold. The hero can flow.");
-  for (const s of plan) {
-    if (s.pin < 0 || s.pin > s.len || (s.device === "none" && s.pin))
-      bad("Scroll plan: invalid pinned length in " + s.name + ".");
-  }
   if (empty((section("Scroll plan").match(/Smoothing:\s*(.+)/) || [])[1])) bad("Scroll plan: name the smoothing layer.");
   plan.forEach((s, i) => { if (i < plan.length - 1 && empty(s.handoff)) bad(`Scroll plan "${s.name}": say what carries over into "${plan[i + 1].name}".`); });
   for (const [word, re] of [["pricing", /pric/i], ["FAQ", /faq|question/i]]) if (plan.some((s) => re.test(s.name)) && !sources.some((r) => re.test(r[0]))) bad(`Section sources: no row for ${word}.`);
   for (let i = 1; i < scenes.length; i++) if (scenes[i].device === scenes[i - 1].device) bad(`Scroll plan: "${scenes[i - 1].name}" and "${scenes[i].name}" are consecutive scenes with the same device (${scenes[i].device}).`);
   const total = plan.reduce((t, s) => t + (s.len || 0), 0), pinned = plan.reduce((t, s) => t + s.pin, 0);
   if (total > 12) console.warn("Review planned length of " + total.toFixed(1) + " screens. Check for idle travel.");
-  if (total > 0 && pinned / total > 0.6) bad(`Scroll plan: ${pinned.toFixed(1)} of ${total.toFixed(1)} vh is pinned (${Math.round((100 * pinned) / total)}%); keep it to 60%.`);
+  if (total > 0 && pinned / total > 0.6) bad(`Scroll plan: ${pinned.toFixed(1)} of ${total.toFixed(1)} screens pinned (${Math.round((100 * pinned) / total)}%). Keep it to 60%.`);
 }
 
 // ---- rounds -----------------------------------------------------------------
@@ -154,6 +170,12 @@ if (stage === "ship") {
     const matches = joins.filter(row => row[0] === s.n);
     if (matches.length !== 1 || matches[0].length < 4 || matches[0].slice(1,4).some(empty))
       bad("Final comparison: review the desktop, phone and reduced transitions after " + s.name + ".");
+  }
+  const reviews = rows(section("Pin review"));
+  for (const s of plan.filter(s => s.pin > 0)) {
+    const matches = reviews.filter(row => row[0] === s.n);
+    if (matches.length !== 1 || matches[0].length < 7 || matches[0].slice(1,7).some(empty))
+      bad(`Pin review "${s.name}": record motion in both directions, 25%, 50%, 75%, phone and reduced motion for row ${s.n}.`);
   }
   const review = section("Design review"), fixes = rows(review).filter((r) => r.length >= 3 && !r.some(empty));
   const rep = ((review.match(/Report:\s*(.+)/) || [])[1] || "").match(/[^\s`()[\]]+\.(md|json|txt)/i);

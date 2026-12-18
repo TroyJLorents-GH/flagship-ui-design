@@ -41,12 +41,12 @@ An illustrated world is a choice the brief makes, for a children's brand or a de
 Read `references/scroll-scenes.md` before filling the scroll plan in `design/PLAN.md`.
 
 1. **The page scrolls smoothly and moves with the visitor.** One smoothing layer on fine pointers: ScrollSmoother with ScrollTrigger pins, or Lenis with the sticky runtime.
-2. **The hero answers the first scroll.** On a photograph that is usually a slow push toward a detail, or the picture opening to the full screen. Start visibly within the first 200 px. Let the opener scroll away if the move reads while its subject is visible. Save the hold for the meaningful sequence.
-3. **One chapter holds the stage.** The part of the story with steps or stages is pinned: the picture stays, changes once for each step, and each step's line is fully readable wherever the visitor stops. This is the peak and gets the most scroll room.
-4. **The second half stays alive.** At least one more scene comes after the peak, usually around the closing picture.
+2. **The hero answers the first scroll.** On a photograph that is usually a slow push toward a detail, or the picture opening to the full screen. Start visibly within the first 200 px. Let the opener scroll away if the move reads while its subject is visible.
+3. **Pin when the visitor benefits from seeing a change in place.** Name the footage, rendered frames, process, interface, data or matched photographs that supply the change. Give a strong sequence room to unfold. When the story reads better in normal flow, the whole page can flow.
+4. **Vary the second half.** Change scale, rhythm or the relationship between text and image. Let a later scene carry the peak when it has something to show.
 5. **Everything else is an ordinary section.** A large sharp photograph, a price, a form, or a list of answers needs no scroll effect. Entrances play once on a timer and finish before the section reaches the middle of the screen. Pricing, FAQ, and forms never depend on scroll position.
 
-Three or four scenes suit a page of six to nine sections. The whole page runs to about 8–12 screens, and a visitor who came for the price reaches it from the navigation at any time.
+Let the content set the number of scenes. Review any travel beyond twelve screens. A visitor who came for the price reaches it from the navigation at any time.
 
 **Micro-interactions**: the primary action, the navigation, and form feedback each get one considered response, sharing one easing. Names and code: `references/signature-motion.md`, `references/gsap-explorer/INDEX.md`, and the motion lab.
 
@@ -56,7 +56,7 @@ Write the motion list (effect, what it communicates, trigger, timing, owner, red
 
 ## 3. The hero
 
-For an expressive full page, **compare three still directions before animation**. See `references/hero-and-direction.md` §3. Save each at 1440 × 900 and 390 × 844. Change the composition, hierarchy and relationship between type and image. Pick one against the visitor's task and the user's references. Respect a direction already chosen. Do this once, including when delegating the hero. Quiet interfaces and isolated fixes keep their own scope.
+For an expressive full page, **compare three still directions before animation**. Save each at 1440 × 900 and 390 × 844. Give each pair a distinct subject or headline position. Test the user's named reference in one direction, including its type placement when relevant. Judge the actual renders against the visitor's task. Respect a direction already chosen. Do this once, including when delegating the hero. See `references/hero-and-direction.md` §3. Quiet interfaces and isolated fixes keep their own scope.
 
 Choose the picture, then compose around it. The first viewport holds a wordmark, navigation to what people look for, one picture that fills it, a headline only this business could write, one primary action, and at most one quiet text link.
 
@@ -68,7 +68,7 @@ Choose the picture, then compose around it. The first viewport holds a wordmark,
 | **Typographic monument** | The sentence is the asset: 10–16 vw letterforms fill the viewport |
 | **Object on a ground** | One physical product with a superb photograph or render, shown larger than the visitor expects |
 
-- **The headline is centered** unless the user asks otherwise; the brief records the request.
+- **Center the final headline by default** unless the user asks otherwise. An offset study can test a reference without changing the approved alignment.
 - **Type over a picture** must read on the final composite. Measure the raw crop with `scripts/photo-sheet.mjs`, then test any localized gradient across stills, intermediate frames and fallback states. See `references/photography.md` §5.
 - Display type runs 64–120 px on desktop, light to medium weight, tight tracking, line height 0.9–1.0.
 - The actions are visible and clickable from first paint. An entrance moves them; it never hides them.
@@ -203,7 +203,7 @@ Easing: enter with a strong ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`, `expo.out
 Use a real browser at **1440 × 900** and **390 × 844**. Report what you saw.
 
 1. **Look at the static page first**, top to bottom, as a stranger would. Would this business's owner be proud to send it to a customer? Name the weakest section and fix it before touching motion.
-2. **Pictures.** `node scripts/photo-sheet.mjs design/photos.json` has no open warnings on chosen photographs. Every one is sharp at its largest size, credited, and claims nothing untrue.
+2. **Pictures.** `node scripts/photo-sheet.mjs design/photos.json` has no open warnings on chosen photographs. Check sharpness, credits, actual locations, light and interior continuity against `references/photography.md` §4.
 3. **Scroll it with the wheel**, then walk it:
 
    ```
@@ -211,6 +211,8 @@ Use a real browser at **1440 × 900** and **390 × 844**. Report what you saw.
    node scripts/scroll-walk.mjs --url <url> --scenes N --width 390 --height 844 --out design/shots/round-1/mobile
    node scripts/scroll-walk.mjs --url <url> --reduced-motion --out design/shots/round-1/reduced
    ```
+
+   `N` counts planned pins at that width. Omit `--scenes` when everything flows. Watch **each pin** at normal speed, then reverse it. Pause at 25%, 50% and 75% of the pinned travel. A deliberate split passes with a clean edge and legible text. Record the movement and the stops separately under Pin review, including the phone and reduced alternatives.
 
    Inspect **every section boundary** at both widths and with motion reduced. Pause mid-transition, scroll back and try the controls. Look for clipped cards, credits left behind, overlapping headers, floating panels blocking the subject and unexpected blank space. Give narrow screens a complete item or a readable stack. Check failed media and fallback contrast. In the plan, record each boundary and compare the finished stills, pacing and task clarity against the same named references. State what remains weaker.
 

@@ -12,21 +12,25 @@ Copy this file to `design/PLAN.md` beside the page and fill every bracket. `node
 - Peak: [section] because [what happens there]
 
 - Brand: [wordmark, type detail, palette and photographic or material direction]
-- Reference: [user-selected example or relevant alternative and the trait being compared]
+- Reference: [user's example, or a relevant alternative if none was supplied, and the specific visual move to test]
 
 ## Art direction
 
-For expressive pages, render three different still compositions. Start one decision with `Chosen` and explain why the others fall short. Reuse the selected paths under Hero.
+Use the same facts and action in three paired compositions. Change the subject or the headline position in each. Reuse the same labels for the same subject and position. A new crop, scale or palette alone does not count. Describe how the reference works in the composition that tests it. Start one decision with `Chosen` and reuse that pair under Hero.
 
-| Direction | Composition and hierarchy | Desktop 1440 | Phone 390 | Decision |
-|---|---|---|---|---|
-| [one] | [treatment] | [path] | [path] | [reason] |
-| [two] | [treatment] | [path] | [path] | [reason] |
-| [three] | [treatment] | [path] | [path] | [reason] |
+- Reference test: [exact direction name]
+
+| Direction | Subject | Headline position | Composition and hierarchy | Desktop 1440 | Phone 390 | Decision |
+|---|---|---|---|---|---|---|
+| [one] | [what is shown] | [anchor] | [treatment] | [path] | [path] | [reason] |
+| [two] | [what is shown] | [anchor] | [treatment] | [path] | [path] | [reason] |
+| [three] | [what is shown] | [anchor] | [treatment] | [path] | [path] | [reason] |
 
 ## Pictures
 
 The photographic brief in one sentence: [place, season, weather, light, distance, era]
+
+For pictures of a place, record the location evidence under Source or in the register. Check landmarks against the claimed location and compare interiors and lighting as a set (`references/photography.md` §4).
 
 One row for each section. The register with sources, crops and credits is `design/photos.json`; `scripts/photo-sheet.mjs` draws it.
 
@@ -58,14 +62,14 @@ One row for each standard section on the page: pricing, FAQ, steps, comparison, 
 
 ## Scroll plan
 
-One row per section, hero first. Devices and rules: `references/scroll-scenes.md`. Use `none` for a section that rests.
+One row per section, hero first. Enter `0` in Pinned for normal flow and `none` for a section that rests. A page can have zero pins. For each pin, identify the actual footage, frames, matched stills, process, interface or data that changes on stage. See `references/scroll-scenes.md` §1.
 
 - Smoothing: [ScrollSmoother with ScrollTrigger pins, or Lenis with scene-runtime]
 
-| # | Section | Length (vh) | Pinned (vh) | Device | What changes (from → to) | Readable stop | Handoff to the next section |
-|---|---|---|---|---|---|---|---|
-| 1 | Hero | [0] | [0] | [device] | [from → to] | [copy on screen at any stop] | [what carries over the edge] |
-| 2 | [section] | [0] | [0] | [device or none] | [from → to] | [copy on screen at any stop] | [what carries over the edge] |
+| # | Section | Length (screens) | Pinned (screens) | Device | What changes (from → to) | Readable stop | Handoff to the next section | Pin source |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Hero | [length] | 0 | [device] | [from → to] | [copy on screen at any stop] | [what carries over the edge] | — |
+| 2 | [section] | [length] | 0 | [device or none] | [from → to] | [copy on screen at any stop] | [what carries over the edge] | — |
 
 ## Named motion
 
@@ -83,6 +87,14 @@ Check every adjacent pair in scroll plan order. Number each boundary with the pr
 | After # | Desktop stop and reverse | Phone stop and reverse | Reduced motion |
 |---|---|---|---|
 | 1 | [observation] | [observation] | [observation] |
+
+## Pin review
+
+At handoff, add one row per pin using its scroll plan number. Omit this section when there are no pins. Watch the movement first. At each stop check the edge, subject and readability. An intentional split with a clean edge and readable text passes. Record phone differences or how the section works in normal flow.
+
+| # | Forward and reverse | 25% | 50% | 75% | Phone | Reduced motion |
+|---|---|---|---|---|---|---|
+| [#] | [what moved] | [observation] | [observation] | [observation] | [three stops or alternate layout] | [content and controls] |
 
 ## Rounds
 

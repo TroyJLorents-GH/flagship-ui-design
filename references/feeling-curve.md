@@ -42,7 +42,7 @@ The peak usually is the longest scene in the scroll plan (SKILL.md §2) or conta
 |---|---|
 | The asset budget | The best imagery or the only real footage goes here |
 | Quiet before it | The section before it is calmer, so the change has something to be a change from |
-| The most scroll room | The longest pin or travel on the page, by a visible margin |
+| Room to see it | Give a changing sequence time to resolve or let a strong still fill the viewport in flow |
 
 **Three peaks are none.** If a second section competes, demote it: shorter travel, less asset, plainer effect. On a page made entirely of fast cuts, the one held frame can be the peak; the peak is defined by contrast with its own page.
 
@@ -73,6 +73,6 @@ Run after `scripts/scroll-walk.mjs` and the SKILL.md verification list, without 
 2. Write one word per section for what you felt. A section that produced nothing gets nothing; that is the finding.
 3. Open the brief and diff the felt curve against the planned one.
 
-**Where they disagree, the page is wrong, not the brief.** Then check: does the peak show the largest visual change on the contact sheet and hold the most scroll? Is the section before it quieter? Does the last frame stand still with content on it? Two adjacent sections with the same felt word is filler caught late; cutting one is almost always right.
+**Where they disagree, the page is wrong, not the brief.** Then check: does the peak stand out on the contact sheet and stay visible long enough to understand? Is the section before it quieter? Does the last frame stand still with content on it? Two adjacent sections with the same felt word is filler caught late; cutting one is almost always right.
 
 Report the planned curve, the felt curve, and what changed. A first pass reported as identical either got lucky or was not done cold.

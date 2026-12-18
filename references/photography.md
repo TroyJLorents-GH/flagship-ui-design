@@ -76,6 +76,10 @@ Then choose the set, which matters more than any one picture. Three frames from 
 
 Small differences left after that close with a fixed CSS `filter` on the single image (brightness, contrast, saturation within 10%).
 
+**Verify the place.** For each recognizable landmark, view or route, check the photographer's original caption and location against the brief or the client's records. Record the evidence beside the photo ID in the register or under Pictures in the plan. A landmark from another town cannot stand in for the view from the property, even with an illustrative caption. If the location is uncertain, use a detail that makes no location claim, leave the image out or request the actual shot.
+
+Use interiors from one shoot of the property when possible. Compare windows, materials, finishes and daylight side by side. If the rooms look like different buildings, show fewer rooms and use verified details. Keep illustrative interiors clearly labeled (§8).
+
 ## 5. Crops, and room for the headline
 
 The sheet shows each picture at its real desktop and phone crop with the headline area outlined.
@@ -102,7 +106,7 @@ Name what the movement shows the visitor. Then choose the plainest treatment tha
 |---|---|---|
 | `push in` | the camera walks from the whole scene to one detail, and the copy changes when it arrives | one photograph with a detail worth arriving at, and pixels for the zoom |
 | `open up` | the photograph grows from a framed picture to the full screen, or settles back into the layout | one strong photograph |
-| `chapters` | the stage holds still while three to five steps go by, each with its own photograph and one short line | one photograph for each step, same light |
+| `chapters` | successive views appear on a held stage, with an anchored caption or a line for each step | stills from the same place in compatible light |
 | `exposure` | the same place changes: morning to evening, before to after | two frames from the same spot |
 | `pan` | the view travels along a wide scene or a row of pictures | a very wide photograph, or a matched row |
 | `stack` | each photograph slides over the last | full-screen photographs |
@@ -110,6 +114,8 @@ Name what the movement shows the visitor. Then choose the plainest treatment tha
 | `sequence` | footage plays with the scroll | supplied or licensed video |
 
 `push in`, `open up`, and `chapters` use the photograph as it was taken and almost always look right. Use them first. Between devices, a photograph that simply sits there, large and sharp, is a complete section.
+
+For a sequence of stills, compare the light, season, color and sense of place in order. Look for a jump in the sky or shadows during the wipe. Keep a deliberate change such as day to night when the story explains it. A wipe can connect distinct viewpoints. A continuous trip through a doorway needs the intervening frames. Check the motion and the paused views separately (`scroll-scenes.md` §7).
 
 **Cutouts.** Choose a subject with a hard edge, in front of something simple. Cut it out (`hero-design`'s `references/integrations.md` lists the removal services, which need the user's own key), then look at the edge over white, over black, and over a saturated color. The background behind it has to be rebuilt, either from another frame of the same place or by filling the hole; a cutout moving over a background that still contains it shows a ghost. Keep the contact shadow. Look at both ends and the middle at full size, and go back to `push in` if the seam shows. An edited composite is a new picture, so it is saved and served with the site.
 

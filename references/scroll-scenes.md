@@ -8,7 +8,7 @@ A scroll scene is a stretch of the page where scrolling changes a picture. The p
 
 1. The scroll plan
 2. Devices, and where to start each one
-3. The scene recipe
+3. The pinned scene recipe
 4. Copy switches, pictures scrub
 5. The hero scene
 6. Phones
@@ -18,16 +18,19 @@ A scroll scene is a stretch of the page where scrolling changes a picture. The p
 
 One row per section, in page order, hero first:
 
-| # | Section | Length (vh) | Pinned (vh) | Device | What changes (from → to) | Readable stop | Handoff to the next section |
-|---|---|---|---|---|---|---|---|
-| 1 | Hero | 2.2 | 1.2 | push in | whole bakery from the door → the hands at the bench | headline holds to 0.5, then one line about the dough | the bench fills the screen and the next section opens on it |
-| 2 | What we bake | 1.2 | 0 | none | | list with prices | the last loaf sits on the edge of the next picture |
-| 3 | From flour to shelf | 4 | 3 | chapters | mixing → shaping → scoring → oven | one line for each step, last one holds to the end | the oven's light becomes the next ground |
+| # | Section | Length (screens) | Pinned (screens) | Device | What changes (from → to) | Readable stop | Handoff to the next section | Pin source |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Hero | 1 | 0 | push in | baker at the bench → hands in the flour | headline and hours | the same loaf opens the list | — |
+| 2 | What we bake | 1.2 | 0 | none | | list with prices | the last loaf sits on the edge of the next picture | — |
+| 3 | From flour to shelf | 4 | 3 | chapters | mixing → shaping → scoring → oven | one line for each step, last one holds to the end | the oven's light becomes the next ground | matched stills from the morning bake, B01–B04 |
+
+A screen is one viewport height. The length includes the stage. Pinned travel counts only the distance the stage stays fixed. A full page can have zero pins. In this example, without the four process photos, show the finished loaf in normal flow and set pinned travel to 0.
 
 Rules the plan passes before any page markup is written (`node scripts/check-plan.mjs design/PLAN.md`):
 
-- The hero responds while its subject is visible. It may leave in normal flow. Give one later chapter enough sticky or pinned travel to tell its story. Three or four scenes suit a page of six to nine sections; two suit a shorter one.
-- At least one scene comes in the second half of the page. Review the reason for each extra screen over twelve at planning time and at both rendered widths. Trim idle travel before cutting useful content.
+- The hero responds within the first 200 px while its subject is visible. It may leave in normal flow. Choose later scenes for what they show.
+- For every pin, identify what changes and its source. A continuous camera move needs real footage or rendered frames. A sequence of distinct views can use stills from the same place in compatible light. Show them as deliberate cuts or wipes. For a process or product, name the steps, interface states or data driving the change.
+- Review pacing in the second half, especially repeated photo-and-text layouts. Change scale, vary the reading rhythm or introduce a meaningful scene. Review the reason for each extra screen over twelve at planning time and at both rendered widths.
 - Judge the joins as well as the scenes. Check each transition forward, at a stop, and in reverse with desktop, phone and reduced motion. Keep labels and credits in their frame. Keep forms accessible in ordinary flow.
 - Pricing, FAQ, and forms are `none`.
 - Every section names its handoff: the object, color, or line that crosses the edge into the next one. Two sections with nothing in common at the seam read as two pages.
@@ -35,7 +38,7 @@ Rules the plan passes before any page markup is written (`node scripts/check-pla
 - Pinned length adds up to at most 60% of the page. A section marked `none` sits between long pins so the visitor can read.
 - Every scene names a from state and a to state in words that describe a picture.
 - Every scene names what is readable wherever the visitor stops.
-- The peak from the feeling curve gets the longest scene.
+- Give the peak a clear contrast with what surrounds it. A full-width still can provide that contrast in normal flow.
 
 ## 2. Devices, and where to start each one
 
@@ -45,7 +48,7 @@ Open at least one listed source for each device in the plan and take its mechani
 |---|---|---|
 | `push in` | The camera walks from a whole photograph to one detail, and the copy changes when it arrives | `photography.md` §6, 25482 Hero Scroll Video Pin Reveal for the pin |
 | `open up` | A framed photograph grows to the full screen, or settles back into the layout | `bento.md`, `image-mask.md`, 19204 Scroll Choreography |
-| `chapters` | The stage holds still while three to five steps pass, each with its own picture and one line | `pinned-panels.md`, Aether `pinned-set-piece` |
+| `chapters` | The stage holds while successive views or steps pass under an anchored caption or individual cues | `pinned-panels.md`, Aether `pinned-set-piece` |
 | `depth planes` | Near, middle, and far layers separate as the camera moves in | 48877† Multiplane, 54216† Casa Sol |
 | `assemble` | Parts fly in and lock into one object, or one object opens into named parts | 48837† Fracture, 54194† Aperture, Aether `exploded-stack` |
 | `exposure` | One place in two conditions (day and night, dry and wet), wiped or lit from one to the other | 54216† Casa Sol, `image-mask.md` |
@@ -63,7 +66,7 @@ Open at least one listed source for each device in the plan and take its mechani
 
 The button that carries the primary action can borrow the interruptible states in Aether `upload-state-machine`: each state is a pose, and an interrupted change blends from where it is.
 
-## 3. The scene recipe
+## 3. The pinned scene recipe
 
 `assets/scene-runtime.js` is this recipe as code: about 200 lines, no dependencies, safe to paste into a single-file page. With GSAP on the page it joins `gsap.ticker`, so there is still one loop. Use it or build the same thing with ScrollTrigger; the parts are the same.
 
@@ -98,7 +101,7 @@ Scenes.start();
 
 ### 3a. Pinned, or in flow
 
-Pin the scene when its picture is taller than 70% of the screen, when it is built from labelled parts, or when it draws itself. The stage holds still and the camera travels over the picture, so every part is finished in front of the reader. A floor plan, a cutaway, a process line are all pinned.
+Pin a scene if holding the subject in view makes a change easier to follow. For example, a cutaway may need time for its parts to separate and take their labels. A complete floor plan can scroll past at full size. The size of the image alone never requires a pin.
 
 A scene in normal flow suits a picture that fits on the screen with room to spare. Its change starts as it enters and is finished when its centre reaches two thirds of the way down the screen. From there it scrolls as a finished picture.
 
@@ -144,6 +147,10 @@ The phone gets its own composition of the same scene: its own crop, its own plan
 
 ## 7. What the numbers mean
 
+**Review each pin in motion and at rest.** First scroll through at a natural pace and reverse. Check that the progression is clear and returns smoothly. Then inspect 25%, 50% and 75% of its pinned travel at both widths. In `report.json`, `scenes[].stopFrames` maps each percentage to a numbered PNG in `frames/`. If a pin is missing from the report, scroll manually to the start plus that fraction of its travel. Check that changing copy, credits and controls remain legible and attached. A clean split between photographs is a valid intermediate frame. Repair stray layers, gaps and unreadable type. Keep the intended timing and edge unless playback reveals a problem.
+
+Record these observations under Pin review, separately from the joins. If the phone or reduced layout removes the pin, check that all essential content and controls remain available there. When playback is unavailable, say which samples you reviewed and leave the judgment of timing open.
+
 The walk reports both element movement and changes in the rendered image. A playing video needs advancing frames or time plus changing pixels in its visible region to count at rest. `noAmbient` can be intentional after a finite entrance. Check the opening in person before adding an idle loop.
 
 For a pinned canvas, `reversibleCanvasRegionPct` estimates the viewport share that changes across both halves, stays still at the midpoint and returns on reverse. The detector sees the rectangular region, including any overlaid elements. Inspect the frames and compare the DOM coverage, pixel readings and reverse result. Keep low-opacity text warnings until the actual stop is legible, even during exits.
@@ -163,5 +170,5 @@ For a pinned canvas, `reversibleCanvasRegionPct` estimates the viewport share th
 | `unreadable` | Copy is half-faded where a reader stops | Replace the scrubbed opacity with a cue or a once-only reveal |
 | `deadPin` | The wheel turns and the pinned picture holds still | Spread the moves across 0 to 1, or shorten the track |
 | `lateDraw` | Lines are still drawing in the upper half of the screen as the wheel turns | Pin the scene (§3a), or finish the drawing by two thirds down the screen |
-| `smallChange` | The changing part covers under 40% of the viewport | Enlarge the figure to the stage |
+| `smallChange` | The walker measured little element movement or resizing. A wipe can change many pixels inside a fixed box. | Compare the pixel changes, playback and stops. Enlarge the figure only if the intended change is hard to see. |
 | `no readable copy on a pinned stage` | The pin outlasts its copy | Let the last cue end at 1 |

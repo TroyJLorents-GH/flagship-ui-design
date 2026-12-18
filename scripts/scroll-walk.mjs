@@ -18,13 +18,14 @@
  *                   reaches full opacity in any frame (a cue that never lands)
  *   - overflow:     frames where the page is wider than the viewport
  *   - scenes:       pinned or sticky scroll spans (GSAP pin spacers, sticky stages
- *                   in a taller container), each probed at 10, 50 and 90%.
+ *                   in a taller container). Review playback separately from
+ *                   the 25, 50 and 75% stills listed in scenes[].stopFrames.
  *                   changedSharePct is how much of the viewport the parts that
  *                   change cover, with plain scrolling, plain pinning and
  *                   at-rest motion removed; smallChange flags a scene under
  *                   --small % (default 40). Pixel differences 10-50, 50-90 and
  *                   10-90 are listed beside it. --scenes N flags a walk that
- *                   finds fewer spans than you planned.
+ *                   finds fewer pins than planned. Omit it for normal flow.
  *   - firstScroll:  large elements that move on their own during the first
  *                   200 px of wheel input, and how far the furthest one travels;
  *                   firstScrollStill flags a hero the first scroll does not change
@@ -222,12 +223,11 @@ const plan = await page.evaluate(({ SEL, PER, MAX }) => {
     const n = Math.min(MAX, Math.max(8, Math.ceil((maxY / vh) * 2) + 1));
     for (let k = 0; k < n; k++) pos.push({ y: Math.round((maxY * k) / (n - 1)), section: "page", pct: Math.round((k / (n - 1)) * 100) });
   }
-  // scroll scenes: GSAP pin spacers, and sticky stages inside a container at least
-  // 0.4 viewport taller than the stage (CSS pins, horizontal pans on a sticky rail)
+  // Count short explicit pins too. Use the height heuristic for generic sticky layouts.
   const scenes = [];
   window.__swStages = [];
   const addScene = (el, top, travel, kind, stage) => {
-    if (travel < vh * 0.4) return;
+    if (travel <= 0 || (kind === "sticky" && !stage.hasAttribute("data-stage") && travel < vh * 0.4)) return;
     if (scenes.some((s) => Math.abs(s.top - top) < vh * 0.25)) return;
     window.__swStages.push(stage);
     const h = el.querySelector("h1,h2,h3,[aria-label]");
@@ -250,9 +250,9 @@ const plan = await page.evaluate(({ SEL, PER, MAX }) => {
     addScene(parent, start, pr.top + scrollY + pr.height - er.height - inset - start, "sticky", el);
   }
   scenes.sort((a, b) => a.top - b.top);
-  // three probes inside each scene so a moving marker can be told from a transformed figure
-  for (const s of scenes) for (const t of [0.1, 0.5, 0.9]) {
-    pos.push({ y: Math.round(Math.min(maxY, s.top + (s.end - s.top) * t)), section: `scene ${s.label}`, pct: Math.round(t * 100), scene: scenes.indexOf(s) });
+  // Sample actual pin travel, which excludes the height of the stage itself.
+  for (const [scene, s] of scenes.entries()) for (const pct of [10, 25, 50, 75, 90]) {
+    pos.push({ y: Math.round(Math.min(maxY, s.top + (s.end - s.top) * pct / 100)), section: `scene ${s.label}`, pct, scene });
   }
   pos.sort((a, b) => a.y - b.y);
   return { pos, scenes, sections: secs.length, docVh: +(document.documentElement.scrollHeight / vh).toFixed(2) };
@@ -334,7 +334,7 @@ for (let i = 0; i < plan.pos.length; i++) {
   const probe = await page.evaluate(PROBE);
   noteText(probe, p.section);
   frames.push({ n: i + 1, file, section: p.section, pct: p.pct, plannedY: p.y, y: probe.y, overflow: probe.overflow, scene: p.scene });
-  if (p.scene !== undefined) {
+  if (p.scene !== undefined && [10, 50, 90].includes(p.pct)) {
     const s1 = await page.evaluate(SNAP);
     let rest = null;
     if (p.pct === 50) { await page.waitForTimeout(350); rest = census(s1, await page.evaluate(SNAP)).ids; }
@@ -591,7 +591,10 @@ for (let s = 0; s < pinShots.length; s++) {
 // that folds, sorts, or rebuilds changes far more.
 const sceneReport = [];
 for (let s = 0; s < plan.scenes.length; s++) {
-  const idx = frames.map((f, i) => (f.scene === s ? i : -1)).filter((i) => i >= 0);
+  const samples = frames.filter(f => f.scene === s);
+  const stopFrames = Object.fromEntries(samples.filter(f => [25, 50, 75].includes(f.pct)).map(f => [f.pct, f.n]));
+  // Keep the original 10/50/90 intervals for pixel deltas and movement coverage.
+  const idx = samples.map(f => f.n - 1).filter(i => sceneSnaps.has(i));
   if (idx.length < 2) continue;
   const mid = idx[Math.floor(idx.length / 2)], last = idx[idx.length - 1];
   const px = await helper.evaluate((pairs) => pairs.map(([a, b]) => {
@@ -609,7 +612,7 @@ for (let s = 0; s < plan.scenes.length; s++) {
       movers += c.movers; share = Math.max(share || 0, c.coveragePct);
     }
   }
-  sceneReport.push({ ...plan.scenes[s], frames: idx.map((i) => frames[i].n).join(","), changedSharePct: share, movers,
+  sceneReport.push({ ...plan.scenes[s], frames: idx.map((i) => frames[i].n).join(","), stopFrames, changedSharePct: share, movers,
     pixelChangePct: { firstHalf: px[0], secondHalf: px[1], startToEnd: px[2] }, smallChange: FLAGS && share !== null && Math.max(share, pinTravel[s]?.reversibleCanvasRegionPct || 0) < SMALL, pinTravel: pinTravel[s] || null });
 }
 const small = sceneReport.filter((s) => s.smallChange);
@@ -679,8 +682,15 @@ line(`scroll-walk  ${report.viewport}  ${report.motion} motion  ${frames.length}
 line(`first scroll:  ${firstScroll.bigMovers} large elements moved on their own in ${firstScroll.scrolledPx} px, furthest ${firstScroll.maxTravelPx} px${firstScrollStill ? "  REVIEW firstScrollStill: the first scroll does not change the hero" : ""}`);
 if (heroWalk.length) line(`hero walk:     ${heroWalk.map((h) => `${h.y}px ${h.ownChangePct}%`).join("  ")}  mean ${heroMean}%${heroWeak ? `  REVIEW heroWeak: scrolling the hero changes under ${HERO}% of the picture per 100 px` : ""}`);
 line(`at rest:       ${ambient.bigMovers} large elements moving, ${movingVideos.length} playing video regions changed${noAmbient ? "  REVIEW noAmbient: an expressive hero wants one ambient layer" : ""}`);
-line(`scenes:        ${plan.scenes.length} detected${PLANNED ? ` of ${PLANNED} planned` : ""}${fewerThanPlanned ? "  REVIEW: fewer spans than planned (a scrub in normal flow is not detected; check it by eye)" : ""}`);
-for (const s of sceneReport) line(`  ${s.kind} ${s.travelVh} vh  ${s.label}  changing parts cover ${s.changedSharePct ?? "?"}% of the viewport${s.pinTravel?.reversibleCanvasRegionPct ? `, reversible canvas region ${s.pinTravel.reversibleCanvasRegionPct}%` : ""}  (pixels ${s.pixelChangePct.firstHalf}/${s.pixelChangePct.secondHalf}/${s.pixelChangePct.startToEnd}%)  frames ${s.frames}${s.smallChange ? "  REVIEW smallChange: the figure that changes is small, or only an indicator moves" : ""}${s.pinTravel ? `\n      still at start ${s.pinTravel.deadStartPx} px, at end ${s.pinTravel.deadEndPx} px, longest hold ${s.pinTravel.longestHoldPx} px${s.pinTravel.deadPin ? "  REVIEW deadPin: the wheel turns and nothing changes" : ""}` : ""}`);
+line(`pins:          ${plan.scenes.length} detected${PLANNED ? ` of ${PLANNED} planned` : ""}${fewerThanPlanned ? "  REVIEW: check missing pins manually" : ""}`);
+for (const s of sceneReport) {
+  const { firstHalf, secondHalf, startToEnd } = s.pixelChangePct;
+  line(`  ${s.kind} ${s.travelVh} screens  ${s.label}  DOM changes cover ${s.changedSharePct ?? "?"}% of the viewport${s.pinTravel?.reversibleCanvasRegionPct ? `, reversible canvas region ${s.pinTravel.reversibleCanvasRegionPct}%` : ""}`);
+  line(`      pixel changes 10–50% / 50–90% / 10–90%: ${firstHalf}% / ${secondHalf}% / ${startToEnd}%  frames ${s.frames}`);
+  line(`      review stops: ${Object.entries(s.stopFrames).map(([pct, n]) => `${pct}% #${n}`).join(", ")}`);
+  if (s.smallChange) line("      REVIEW smallChange: limited element movement. Check wipes and other pixel changes in playback.");
+  if (s.pinTravel) line(`      still at start ${s.pinTravel.deadStartPx} px, at end ${s.pinTravel.deadEndPx} px, longest hold ${s.pinTravel.longestHoldPx} px${s.pinTravel.deadPin ? "  REVIEW deadPin: the wheel turns and nothing changes" : ""}`);
+}
 line(`dead spans:    ${deadReport.length ? "" : "none"}`);
 for (const d of deadReport) line(`  frames ${d.frames}  ${d.section}  scrolled ${d.scrolledVh} vh, change <= ${d.maxChangePct}%`);
 line(`near-empty:    ${blank.length ? blank.map((b) => `#${b.frame} (${b.section})`).join(", ") : "none"}`);

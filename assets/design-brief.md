@@ -20,14 +20,14 @@ Success: [observable outcomes: comprehension, completion, time, recovery]
 Stack and constraints: [framework, package manager, installed animation libs, hosting, browsers]
 Preserve: [working capabilities, factual claims, existing tokens or brand]
 Direction (two sentences): [e.g. Dark, near-black with a single warm accent; editorial type on a 12-column grid with a centered hero headline; glass only on the nav; motion quiet except the scenes in the scroll plan.]
-References: [2–3 Refero/Mobbin/URL references and what to take from each]
+References: [user's reference or relevant alternative, which move to test, which direction tests it]
 Avoid: [specific mismatches: e.g. gradient text, icon-card triplets, scroll-jacking, custom cursor]
 Content: [real copy and media available? what is placeholder and marked as such?]
-Named motion (expressive): [hero entrance: one short timeline; scroll plan: section, device, from → to, readable stop (`page-plan.md`); micro-interactions by name (primary action, navigation, form feedback)]
+Named motion (expressive): [hero entrance: one short timeline; scroll plan: section, device, from → to, readable stop, source for each optional pin (`page-plan.md`); micro-interactions by name (primary action, navigation, form feedback)]
 Motion cap (quiet): [one hero treatment, one nav idea, 2–3 micro-interactions, no pin]
 Performance budget: [LCP ≤2.5 s, INP ≤200 ms, CLS ≤0.1; JS ≤300 KB mobile; hero media limits]
 Accessibility: [WCAG 2.2 AA; reduced motion composition; keyboard paths for every effect]
-Verification: [the static page looked at first, both sizes; `photo-sheet.mjs` with no open warnings; scroll walks at 1440×900, 390×844 and reduced motion; hero headline centered at both viewports unless a request for another alignment is recorded above; CTA visible and clickable from first paint; a slow scrub across every chapter boundary; under reduced motion: content readable, controls working, every chapter reachable; scrollWidth === innerWidth at 390 and 320; clipped/colliding text; dead space in cards; then audit script and the perf/a11y protocol]
+Verification: [the static page looked at first, both sizes; `photo-sheet.mjs` with no open warnings; scroll walks at 1440×900, 390×844 and reduced motion; hero headline centered at both viewports unless a request for another alignment is recorded above; CTA visible and clickable from first paint; every boundary, playback and reverse, 25/50/75% stops for each pin, under reduced motion: content readable, controls working, every chapter reachable; scrollWidth === innerWidth at 390 and 320; clipped/colliding text; dead space in cards; then audit script and the perf/a11y protocol]
 ```
 
 ## Motion spec (per animation)

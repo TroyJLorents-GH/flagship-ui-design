@@ -280,7 +280,7 @@ Before any individual component renders, the entire page establishes a high-craf
 ## 9. Section 07 (GSAP Pinned Set Piece): Labeled Scrub Timeline, Snap & Live Readout
 
 ### A. Pinned Stage That Fits the Viewport (`#pin-stage`)
-* **UX & Visual Goal:** The scroll set piece every expressive page needs: the stage holds still for 300% of viewport travel while one request travels through four stages and the copy changes chapter by chapter. The reader controls the pace; the figure makes the product's idea physical.
+* **UX & Visual Goal:** An example for a process with distinct steps. The stage holds still for 300% of viewport travel while one request travels through four stages and the copy changes chapter by chapter. The reader controls the pace; the figure makes the product's idea physical.
 * **What We Used:**
   * `ScrollTrigger` with `pin: true`, `start: "top 80px"` (under the fixed header), `end: "+=300%"`, `scrub: 0.8`, `anticipatePin: 1`, `invalidateOnRefresh: true`.
   * Stage CSS `height: calc(100dvh - 6.5rem); overflow: clip` (`dvh`, never `vh`); on phones a `grid-rows-[minmax(0,1fr)_auto]` grid puts the figure above the stacked chapters, with `pb-16` so the fixed telemetry HUD never covers the last line.

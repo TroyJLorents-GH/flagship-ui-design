@@ -15,7 +15,7 @@ Most generated pages look the same: a headline on one side, a mockup on the othe
 
 | Surface | Examples | What the skill requires |
 |---|---|---|
-| **Expressive** | Landing, launch, marketing, portfolio, experiential | Real photographs chosen before the layout, a hero whose first scroll shows more of its picture, one held chapter, standard sections built from 21st.dev components, an Impeccable review, and a working piece of the product where the page sells a tool |
+| **Expressive** | Landing, launch, marketing, portfolio, experiential | Real photographs chosen before the layout, a hero whose first scroll shows more of its picture, pins only where the content benefits from a sustained view, standard sections built from 21st.dev components, an Impeccable review, and a working piece of the product where the page sells a tool |
 | **Quiet** | SaaS apps, dashboards, docs, checkout, settings | Craft in states, speed and recovery. Motion stays small and purposeful |
 
 Both kinds share the same ground rules: performance, WCAG 2.2, honest states, one ticker, transform-only animation, and a reduced-motion version of every moving part.
@@ -80,6 +80,8 @@ Requests for a hero on its own go to the separate `hero-design` skill when it is
 
 Only `SKILL.md` is read up front. The references load when a task needs them. The source is [`.github/architecture.html`](.github/architecture.html).
 
+When revisiting a plan made with an earlier version, use [the current template](assets/page-plan.md) to add the subject and headline position of each study, identify the direction that tests the reference, and document the source and review of each pin. Record only the checks you actually ran.
+
 ## What is inside
 
 | Path | Contents |
@@ -97,7 +99,7 @@ Only `SKILL.md` is read up front. The references load when a task needs them. Th
 | `assets/design-brief.md`, `assets/tokens.css` | A brief template and a starting token set |
 | `assets/page-plan.md` | The plan each expressive build keeps beside the page: evidence, pictures, hero, 21st.dev section sources, scroll plan, named motion, the Impeccable review, rounds |
 | `assets/scene-runtime.js` | A small sticky-scene runtime: pinned stages, smoothed progress, copy that switches instead of scrubbing, sideways rails, reduced motion. No dependencies |
-| `scripts/check-plan.mjs` | Checks three paired art directions, the selected hero, section evidence and scroll plan. At handoff, checks the final comparison, every boundary and the review rounds. |
+| `scripts/check-plan.mjs` | Checks the three subject and headline combinations, their paired renders, the reference test, selected hero, section evidence and sources for pins. At handoff, checks reviews of each pin and boundary, the final comparison and the review rounds. |
 | `scripts/photo-sheet.mjs` | Draws every candidate photograph at its desktop and phone crop with the headline area outlined, and measures the pixels kept, type contrast, busyness, and how the chosen set matches |
 | `scripts/audit-ui.mjs` | A static scan for motion and accessibility anti-patterns |
 | `scripts/scroll-walk.mjs` | A Playwright walk that screenshots every section, pinned spans included, builds a contact sheet, and flags a hero the scroll barely changes, text that is half-faded where a reader stops, pins that hold still, drawings that finish after the reader has passed, near-empty frames, and horizontal overflow |
@@ -117,7 +119,7 @@ npm i -D playwright-core
 node scripts/scroll-walk.mjs --url http://localhost:3000 --out ./walk
 ```
 
-It writes `frames/`, `sheet.png` and `report.json`. Run it three times: desktop, phone (`--width 390 --height 844`) and `--reduced-motion`. Then look at the contact sheet yourself; the flags point at places to check, not verdicts.
+It writes `frames/`, `sheet.png` and `report.json`. Run it on desktop, phone (`--width 390 --height 844`) and with `--reduced-motion`. Use `--scenes N` for the number of pins expected at that width. Omit it for a page in normal flow. Watch the scroll forward and back, then use `scenes[].stopFrames` to inspect each pin at 25%, 50% and 75%. A clean wipe with readable text can pass at any stop.
 
 ## Notes
 

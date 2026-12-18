@@ -13,7 +13,7 @@ Every structure below works inside this skill, not around it. These hold in all 
 - The Non-negotiables, the reduced-motion composition, and the verification list.
 - The hero headline is centered unless the user asked otherwise (SKILL.md §3).
 - Photographs first (SKILL.md §1, `photography.md`): a structure changes how pictures are framed and sequenced, never swaps a real picture for a drawn one.
-- The scroll plan's shape (SKILL.md §2): the hero's first scroll shows more of its picture, one held chapter at the peak, one more scene in the second half, and pricing, FAQ, and forms as ordinary sections. The **set piece** named under each structure is the held chapter. A structure decides where the scenes live and which devices they use.
+- Follow the scroll plan in `SKILL.md` §2. Reveal more of the hero on the first scroll and keep pricing, FAQ and forms in ordinary flow. The **set piece** can work in flow or hold a changing subject in place. Choose the structure to suit the evidence.
 - A way to prices, details, and contact exists in every structure, even one with no bar: a margin index, a divider label, or a wordmark menu carries it.
 - No fabricated proof. A structure that needs real numbers, footage, or a working product is unavailable without them.
 
@@ -28,8 +28,8 @@ Each names what it **forbids**. The bans are the point: they stop a build drifti
 **Fits:** one linear argument with one arc; consumer products, launches.
 **Feels like:** a film you push through, each section handing off before the last has left.
 **Forbids:** visible sequence (chapter numbers, an index, a progress readout), hard cuts between grounds, chrome that implies a tool, more than one entry point.
-**Nav, hero, close:** minimal fixed bar with wordmark and one CTA; full-bleed hero; a pinned close.
-**Set piece:** the pinned scrubbed chapter.
+**Nav, hero, close:** minimal fixed bar with wordmark and one CTA, full-bleed hero and a resolved closing frame.
+**Set piece:** a continuous visual progression. Pin it when the source supports holding the stage.
 **Burden of proof:** this is the shape every build drifts into. Choosing it means saying in the report why the other seven did not fit.
 
 ### 2.2 Chaptered editorial
@@ -96,6 +96,8 @@ Premium-minimal (dark, one accent, air) is a choice, not the default costume. Br
 
 ## 4. The build log
 
+For an independent test of the skill, choose a brief that has never been built. Revisiting a previous site can verify a fix on that site. Keep those results separate from the new-brief comparison.
+
 A user-wide log of shipped expressive builds, so each new build is checked against everything already made, across projects.
 
 **Location:** `$FLAGSHIP_BUILD_LOG` if set, otherwise `~/.flagship/BUILDS.md`. Create it on the first build with the header row below. It starts empty; the first build has nothing to clear.
@@ -113,4 +115,4 @@ A user-wide log of shipped expressive builds, so each new build is checked again
 
 ## 5. The signature move test
 
-SKILL.md §2 names the micro-interactions. One of them, or the held chapter itself, should be a **signature move**: an interaction that exists on this site alone. The test: describe it to someone who has seen the previous builds in the log. If they cannot tell it apart from an effect already used (a recolored spotlight, a retuned tilt, a different ease, more cards in the rail), it is not one. Good shapes: a scroll playhead over a persistent trace that stamps markers as sections pass; a line drawing whose strokes build with scroll, then its dimension lines, then callouts; a running ledger that totals real figures as claims pass; one control that regrades every image, ground, and accent on the page at once.
+SKILL.md §2 names the micro-interactions. One of them, or the peak section itself, should be a **signature move**: an interaction that exists on this site alone. The test: describe it to someone who has seen the previous builds in the log. If they cannot tell it apart from an effect already used (a recolored spotlight, a retuned tilt, a different ease, more cards in the rail), it is not one. Good shapes: a scroll playhead over a persistent trace that stamps markers as sections pass; a line drawing whose strokes build with scroll, then its dimension lines, then callouts; a running ledger that totals real figures as claims pass; one control that regrades every image, ground, and accent on the page at once.
