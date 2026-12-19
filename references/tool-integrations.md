@@ -7,7 +7,7 @@ How and when to use the research, component, generation, and smooth-scroll tools
 1. Research: Refero Styles and Mobbin
 2. Components: 21st.dev CLI and MCP, registries
 3. Design workflow: Impeccable and other design skills
-4. Generated media: Higgsfield disclosure rule
+4. Image generation (optional): built-in tool, API key, paid connectors
 5. Smooth scroll: Lenis
 6. Documentation: Context7 and official sources
 7. Argon site
@@ -67,19 +67,43 @@ Impeccable is a design vocabulary and command set for coding agents: `init` (pro
 - Read its permission notes: the README documents a live-copy fallback that can launch a local agent with approval/sandbox bypass flags, plus chat-only and disabled modes. Do not activate live modes without the user's explicit go-ahead.
 - Superdesign's original IDE extension repository is historical and unmaintained; the current product and skill are different and may require an account or credits.
 
-## 4. Generated media: Higgsfield disclosure rule
+## 4. Image generation (optional)
 
-Higgsfield (images, video, 3D, audio) spends credits. The user's standing rule:
+This skill can generate image assets for designs. Image generation is optional: nothing else in the skill depends on it, and installing or using the skill never requires an API key.
 
-> Before using Higgsfield, tell the user what it will be used for and the estimated token/credit cost.
+Generation comes last in the media order. The client's own files first, then licensed photographs through the Unsplash connector (`photography.md` §2), then a product render composited into a photograph (`photography.md` §7). Generate only a picture none of those can supply (an ambient loop, a material close-up, a mood frame). Generated media never claims to be the product's real screens, its premises, its customers, or its results: those stay real, marked as placeholders, or drawn as plainly authored figures.
 
-Procedure:
+### Which path
 
-1. Decide what media the page needs. The client's own files first, then licensed photographs through the Unsplash connector (`photography.md` §2), then a product render composited into a photograph (`photography.md` §7). Propose generation only for a picture none of those can supply (an ambient loop, a material close-up, a mood frame). Generated media never claims to be the product's real screens, its premises, its customers, or its results: those stay real, marked as placeholders, or drawn as plainly authored figures.
-2. Before any generation call, state in one short message: the purpose (which section/element), what will be generated (count, format, dimensions, model), and the estimated cost (query `balance` and the model's pricing via `models_get`/`show_plans_and_credits` when available; otherwise give a stated estimate and say it is an estimate).
-3. Wait for approval. Do not batch-generate variations beyond what was approved.
-4. After generation, report actual spend and where the assets were saved; optimize them (AVIF/WebP, dimensions, poster frames) before use.
-5. Apply the same disclosure to any other paid generator the user connects.
+1. **The host's built-in image tool**, when the harness has one (for example `image_gen` in Codex). No separate API key is needed for this path.
+2. **No built-in tool:** offer "Connect image API key (optional)". Offer only providers this skill supports. Today that is OpenAI alone: read `OPENAI_API_KEY` from the environment and generate through Impeccable's CLI. `impeccable context` reports `IMAGE_GEN_AVAILABLE` when the key is set.
+
+   ```bash
+   <impeccable-skill-dir>/scripts/impeccable generate-image --prompt-file prompt.txt --out plate.png --size <WxH> --quality high --background opaque
+   ```
+
+   `--prompt` or `--prompt-file`, and `--out`, are required. Add `--ref <image.png>` to work from a reference image, and `--background transparent` for a cutout. The flags follow Impeccable's `reference/degraded/asset-producer.md`; confirm them against the installed version.
+
+   If the host has no secure settings field for the key, tell the user how to set it privately, then restart the agent so it reads the variable. On Windows: Start → "Edit environment variables for your account" → New → `OPENAI_API_KEY`. On macOS or Linux: an `export OPENAI_API_KEY=...` line in the shell profile, typed by the user in their own terminal.
+3. **Paid connectors** such as Higgsfield (images, video, 3D, audio) spend credits. The user's standing rule:
+
+   > Before using Higgsfield, tell the user what it will be used for and the estimated token/credit cost.
+
+### Credentials
+
+- Never ask the user to paste a key into chat. Never print a key or write it into prompts, project files, plans or logs.
+- Send each credential only to the provider it belongs to. Do not pass a Google key to Impeccable's OpenAI integration. Google stays off until a separate Gemini image integration has been implemented and tested; this skill has none yet.
+
+### Before generating
+
+- Before the first generation that uses the user's API key, name the provider, explain that the request counts toward their API usage, and ask them to confirm.
+- Before any paid connector call, state in one short message: the purpose (which section or element), what will be generated (count, format, dimensions, model), and the estimated cost (query `balance` and the model's pricing via `models_get`/`show_plans_and_credits` when available; otherwise give a stated estimate and say it is an estimate). Wait for approval. Do not batch-generate variations beyond what was approved. Apply the same disclosure to any other paid generator the user connects.
+- If the built-in tool fails, never switch silently to the API key or a paid connector. Ask first.
+
+### Afterwards, or when generation is skipped or fails
+
+- Report actual spend on paid paths and where the assets were saved. Optimize them (AVIF/WebP, dimensions, poster frames) before use.
+- If the user skips setup or generation fails, keep the design moving: use a marked placeholder, or write the image prompt into the shot list so the picture can be made later. Report the failure without exposing credentials.
 
 ## 5. Smooth scroll: Lenis
 

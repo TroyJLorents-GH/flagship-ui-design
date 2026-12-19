@@ -22,7 +22,7 @@ Use the resources in one pass, against one brief:
 - **Refero** for visual language: one dominant direction, secondary sources with narrow jobs.
 - **Impeccable** for the build or critique playbook and its craft floor.
 - **Unsplash** for the photographs (`photography.md` §2–4), before any layout.
-- **Image generation / Superdesign** only for a picture no photograph can supply (Higgsfield disclosure rule applies).
+- **Image generation / Superdesign** only for a picture no photograph can supply (see `tool-integrations.md` §4: built-in tool first, API key or paid tools only after the user confirms).
 
 Inspect previews and real source or demos; metadata alone is not visual inspection. Stop once composition, type, media, and interactions have usable evidence. Report a short source list: link or ID, and the exact trait each one contributes. If a service is unavailable, name it once and continue; never imply it was used.
 

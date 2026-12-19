@@ -38,7 +38,7 @@ Work down this list for each picture on the shot list:
 1. **The client's own.** Inventory the project first. A plain real picture of the actual place beats a beautiful picture of somebody else's.
 2. **Licensed photographs.** The Unsplash connector, when it is connected. Choosing, linking, and crediting licensed photographs is ordinary build work: go ahead without asking, and list them at handoff.
 3. **A composite** for a product nobody has photographed: §7.
-4. **Generated imagery**, with its purpose and cost approved first (`tool-integrations.md` §4).
+4. **Generated imagery**, optional: the host's built-in tool, or the user's own API key or a paid connector after they confirm (`tool-integrations.md` §4). If generation is unavailable, use a marked placeholder or keep the image prompt in the shot list.
 
 With the Unsplash connector (find the tools by searching for "unsplash"):
 

@@ -234,7 +234,7 @@ Commands and caveats: `references/tool-integrations.md`.
 - **Impeccable**: one lead workflow per pass.
 - **Refero, Mobbin**: what good sites in the category look like.
 - **Blender**: a product nobody has photographed, or a cutaway.
-- **Higgsfield and other paid generation**: state the purpose, what will be made, and the cost, then wait for approval.
+- **Image generation (optional)**: the host's built-in image tool first; without one, offer an optional OpenAI key read from the environment and used through Impeccable's CLI. Never ask for a key in chat. Confirm before the first API-key generation; for Higgsfield and other paid generation, state the purpose, what will be made, and the cost, then wait for approval.
 - **Context7**: current docs before writing library code.
 - **Motion lab and GSAP playbooks**: bundled, cataloged in `references/signature-motion.md`.
 
